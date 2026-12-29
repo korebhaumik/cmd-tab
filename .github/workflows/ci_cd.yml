@@ -1,7 +1,7 @@
 on:
   push:
     branches:
-      - master
+      - main
 env:
   GITHUB_EVENT_BEFORE: ${{ github.event.before }}
   GITHUB_EVENT_AFTER: ${{ github.event.after }}
