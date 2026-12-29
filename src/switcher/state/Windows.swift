@@ -167,7 +167,7 @@ class Windows {
             hideMinimized: f.showMinimizedWindows == .hide,
             onlyVisibleSpaces: f.spacesToShow == .visible,
             onlyNonVisibleSpaces: f.spacesToShow == .nonVisible,
-            onlyPreferredScreen: f.screensToShow == .showingAltTab,
+            onlyPreferredScreen: f.screensToShow == .showingCmdTab,
             separateTabs: f.groupTabs == .separateWindows,
             frontmostPid: Applications.frontmostPid,
             pidUnderCursor: f.pidUnderCursor,
@@ -205,7 +205,7 @@ class Windows {
             let frame = w.size.map { "\(Int($0.width))x\(Int($0.height))@\(Int(w.position?.x ?? 0)),\(Int(w.position?.y ?? 0))" } ?? "-"
             // ax=<hash of the AXUIElement>: is the accessibility element STABLE when Finder mints a new wid
             // for a tab switch? In AX terms a tabbed window is ONE AXWindow containing an AXTabGroup, while
-            // AltTab's "one tab, one window" model comes from CGS wids — so the element may well outlive the
+            // CmdTab's "one tab, one window" model comes from CGS wids — so the element may well outlive the
             // wid. If it does, it is a real identity to re-link a minted tab to its group, which geometry
             // cannot do once every window in the cluster is screen-sized. Diagnostic only.
             let ax = w.axUiElement.map { String(CFHash($0) % 100000) } ?? "-"
@@ -454,7 +454,7 @@ class Windows {
     //////////////////////////////
 
     /// Seeds the MRU from window z-order (top-most first), so the order reflects screen stacking for the
-    /// windows AltTab was not running to watch being focused. The result is applied by the reducer's
+    /// windows CmdTab was not running to watch being focused. The result is applied by the reducer's
     /// `.zOrderRead` branch, which writes it into the `focusedAt` tiebreak — a real focus is knowledge,
     /// stacking is a guess, and this used to rewrite EVERY window's rank here instead.
     ///
@@ -472,7 +472,7 @@ class Windows {
 
     /// **The startup guess, re-made as windows turn up.**
     ///
-    /// AltTab launches into a desktop it did not watch being built, so it has no focus history and has to
+    /// CmdTab launches into a desktop it did not watch being built, so it has no focus history and has to
     /// guess; screen stacking is that guess. The guess used to be fired once a second after launch and once
     /// more on the first summon. Measured 2026-08-25 across four processes: the startup inventory it is
     /// meant to rank lands ~280ms AFTER that timer, because `manuallyRefreshAllWindows` is asynchronous and
@@ -616,7 +616,7 @@ class Windows {
     /// **A window exact attention evidence named before ordinary discovery completed.** The WindowServer row
     /// supplies physical state while AX acquisition catches up.
     ///
-    /// **Only for a window AltTab or an app focus notification named.** Retaining every unresolved WindowServer
+    /// **Only for a window CmdTab or an app focus notification named.** Retaining every unresolved WindowServer
     /// row was tried and reverted: a healthy app fails to resolve a wid constantly, because a background
     /// native tab exposes no AX window element at all, and tracking those made them look already-tracked to
     /// the inactive-tab brute force, which then never went looking for them. A tab group came back with one
@@ -711,7 +711,7 @@ class Windows {
     }
 
     /// Exact attention named this window, so it is shown on that evidence rather than waiting for AX
-    /// acquisition. This covers AltTab's own target and the app's focus notification. Admission
+    /// acquisition. This covers CmdTab's own target and the app's focus notification. Admission
     /// only: it does not move the window order.
     static func promoteAttentionEvidence(_ wid: CGWindowID) {
         let representativeWid = WindowSurfaceInventory.representativeWid(wid)

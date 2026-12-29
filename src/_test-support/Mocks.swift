@@ -148,7 +148,7 @@ class App {
     }
     static func previousWindowShortcutWithRepeatingKey() { ShortcutActions.execute("previousWindowShortcut") }
     static let app = AppMock()
-    static let bundleIdentifier = "com.lwouis.alt-tab-macos"
+    static let bundleIdentifier = "com.korebhaumik.cmd-tab-macos"
 }
 
 class TilesPanel {

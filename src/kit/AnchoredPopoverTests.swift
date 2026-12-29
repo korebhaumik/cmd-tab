@@ -76,7 +76,7 @@ final class AnchoredPopoverTests: XCTestCase {
             ]), .ready)
     }
 
-    /// Hidden by the user through AltTab's own setting: nothing to wait for.
+    /// Hidden by the user through CmdTab's own setting: nothing to wait for.
     func testAHiddenItemIsUnavailableAtOnce() {
         XCTAssertEqual(readiness(isHidden: true), .unavailable)
     }

@@ -100,7 +100,7 @@ class SystemPermissions {
     private static func restartAfterRevocation() {
         DispatchQueue.main.async {
             guard AccessibilityPermission.status == .notGranted else { return }
-            Logger.error { "Accessibility permission revoked while AltTab was running" }
+            Logger.error { "Accessibility permission revoked while CmdTab was running" }
             StartupRecovery.failed("accessibility revoked")
         }
     }
@@ -223,7 +223,7 @@ class AccessibilityPermission {
         return [key.load(as: CFString.self): all.load(as: CFString.self)] as CFDictionary
     }()
 
-    /// The macOS prompt, whose "Open System Settings" button adds AltTab to the Accessibility list
+    /// The macOS prompt, whose "Open System Settings" button adds CmdTab to the Accessibility list
     /// (switched off) and opens the pane on it.
     static func request() {
         if #available(macOS 27.3, *) {
@@ -286,7 +286,7 @@ class ScreenRecordingPermission {
         guard !Preferences.screenRecordingPermissionSkipped else {
             return CGPreflightScreenCaptureAccess() ? .granted : .skipped
         }
-        // No entry means not granted. Asking anyway shows the macOS prompt, which puts AltTab back in the list the moment
+        // No entry means not granted. Asking anyway shows the macOS prompt, which puts CmdTab back in the list the moment
         // the user removes it. Prompting is the Grant button's job
         if SystemPermissions.hasNoEntry("kTCCServiceScreenCapture") == true {
             return .notGranted
@@ -372,7 +372,7 @@ class ScreenRecordingPermission {
     private static func checkWithCGDisplayStream(_ id: CGDirectDisplayID) -> Bool? {
         return runWithTimeout { completion in
             // this initializer can actually block for a while
-            // it's undocumented but has been proven by spindumps shared by AltTab users
+            // it's undocumented but has been proven by spindumps shared by CmdTab users
             let displayStream = CGDisplayStream(
                 dispatchQueueDisplay: id,
                 outputWidth: 1,

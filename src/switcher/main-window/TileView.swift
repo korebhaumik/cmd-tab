@@ -258,7 +258,7 @@ class TileView: FlippedView {
             showSpace: !(element.isWindowlessApp || Spaces.isSingleSpace() || Preferences.hideSpaceNumberLabels || {
                 let shortcutIndex = SwitcherSession.current?.shortcutIndex ?? 0
                 return Preferences.spacesToShow[shortcutIndex] == .visible && (
-                    NSScreen.screens.count < 2 || Preferences.screensToShow[shortcutIndex] == .showingAltTab
+                    NSScreen.screens.count < 2 || Preferences.screensToShow[shortcutIndex] == .showingCmdTab
                 )
             }())
         )

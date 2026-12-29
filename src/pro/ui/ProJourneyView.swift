@@ -77,7 +77,7 @@ final class ProJourneyView: NSStackView {
             status = ProFeatureCopy.trialSetup
             message = ""
         case .trialExpired:
-            status = NSLocalizedString("Your AltTab Pro trial has ended", comment: "")
+            status = NSLocalizedString("Your CmdTab Pro trial has ended", comment: "")
             message = NSLocalizedString("Get Pro to keep these features", comment: "")
         case .proExpired:
             status = NSLocalizedString("This version needs a newer license", comment: "")

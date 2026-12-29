@@ -8,7 +8,7 @@ import ShortcutRecorder
 /// announced when it stands in for the welcome letter, and one button into Settings.
 ///
 /// Neither beat can be dismissed: the only way past the first is the shortcut, the only way past the
-/// second is the button. Each beat activates AltTab and makes the popover key, since a popover washes
+/// second is the button. Each beat activates CmdTab and makes the popover key, since a popover washes
 /// out whenever it isn't. For the second beat, that takes focus back from the window the switcher
 /// just focused; the user leaves it with a click on the button anyway.
 enum OnboardingPopover {
@@ -147,7 +147,7 @@ enum OnboardingPopover {
         popover = nil
     }
 
-    /// Global monitors see presses while another app is frontmost, local ones while AltTab is.
+    /// Global monitors see presses while another app is frontmost, local ones while CmdTab is.
     /// Both only run during the first beat.
     private static func startKeyFeedback() {
         let events: NSEvent.EventTypeMask = [.flagsChanged, .keyDown, .keyUp]
@@ -173,7 +173,7 @@ enum OnboardingPopover {
 
     /// First beat: the shortcut as two keycaps, and nothing to click.
     private static func makeTryItView() -> NSView {
-        let title = OnboardingLayout.title(NSLocalizedString("AltTab is ready", comment: "Onboarding popover"))
+        let title = OnboardingLayout.title(NSLocalizedString("CmdTab is ready", comment: "Onboarding popover"))
         let hold = KeycapWithCaption(NSLocalizedString("hold", comment: "Onboarding popover, above the key to keep down"), OnboardingLayout.holdGlyphs)
         let plus = OnboardingLayout.plusSign()
         let press = KeycapWithCaption(NSLocalizedString("press", comment: "Onboarding popover, above the key to press"), OnboardingLayout.nextGlyphs)
@@ -363,7 +363,7 @@ private class TrialCard: NSView {
 
 /// Always blue: AppKit only draws a default button blue in the key window, and the popover stops
 /// being key as soon as the user clicks elsewhere. Return still triggers it while the popover is key.
-/// It accepts the first click, which would otherwise only activate AltTab.
+/// It accepts the first click, which would otherwise only activate CmdTab.
 private class AccentButton: NSButton {
     private static let padding = NSSize(width: 16, height: 6)
     override var wantsUpdateLayer: Bool { true }

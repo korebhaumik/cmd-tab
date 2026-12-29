@@ -2,7 +2,7 @@ import Cocoa
 import XCTest
 
 final class LateReminderTests: XCTestCase {
-    private let suite = "com.lwouis.alt-tab-macos.tests.LateReminder"
+    private let suite = "com.korebhaumik.cmd-tab-macos.tests.LateReminder"
     private var defaults: UserDefaults!
     private var experiment: LateReminderExperiment!
     private var context: LateReminderExperiment.Context!

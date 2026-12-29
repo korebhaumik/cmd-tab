@@ -7,7 +7,7 @@
 When the user records a shortcut in Settings, `CustomRecorderControlTestable.isShortcutAcceptable`
 decides whether the recorded combination is allowed. It rejects unusable or conflicting combinations
 before they're persisted, so the user can't bind something that won't work or that collides with an
-existing AltTab shortcut or a macOS-reserved one.
+existing CmdTab shortcut or a macOS-reserved one.
 
 ## Behavior & edge cases
 

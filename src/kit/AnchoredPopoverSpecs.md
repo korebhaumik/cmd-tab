@@ -3,14 +3,14 @@
 An existing status-item window with a nonempty frame is not enough to present a popover.
 Its window must be visible and the anchor's bounds must intersect its visible rect. AppKit
 silently ignores `show` otherwise (`NSPopover.h`). The window must also lie inside a screen's menu
-bar, clear of the notch: macOS 27 parks an item it has no room for, or one hidden by AltTab's own
+bar, clear of the notch: macOS 27 parks an item it has no room for, or one hidden by CmdTab's own
 setting, off-screen at (0, -33) while still calling it visible, and AppKit then shows the popover
 in the bottom-left corner of the screen. An item switched off in System Settings before launch is
 never placed at all. `StatusItemAnchor` holds the measurements.
 
 Keep the pending content until view/window layout or an application update makes the anchor
 usable, for at most `settleTimeout` (1s; macOS places a new item in 50 to 300ms). Past that, or at
-once when AltTab's setting hides the icon, show the same content without the arrow, centered under
+once when CmdTab's setting hides the icon, show the same content without the arrow, centered under
 the menu bar of the main screen. One timer per request fires at the deadline, since an item that is
 never placed produces no layout event. Coalesce retries on the main queue; there is no polling
 after presentation or cancellation. A pending trial popover also counts as occupying the prompt
@@ -20,7 +20,7 @@ The same deadline applies when an apparently usable anchor keeps rejecting nativ
 Try the unanchored fallback once; if macOS rejects that too, release the content and prompt slot
 without marking the message seen. Later eligible opportunities follow the journey's retry policy.
 
-An item switched off in System Settings while AltTab runs keeps reporting a usable frame; the
+An item switched off in System Settings while CmdTab runs keeps reporting a usable frame; the
 popover then points at where the icon was. That still shows the content, and the arrow tells the
 user an icon lives there.
 
@@ -73,7 +73,7 @@ The override does not exist in Release builds.
 - **testAnItemUnderTheNotchIsNotAnAnchor** — a frame overlapping the notch is not usable.
 - **testAnItemOutsideTheMenuBarIsNotAnAnchor** — below the menu bar or past the screen's edge is not usable.
 - **testAnItemOnAnotherScreensMenuBarIsAnAnchor** — any screen's menu bar counts.
-- **testAHiddenItemIsUnavailableAtOnce** — AltTab's own setting needs no waiting.
+- **testAHiddenItemIsUnavailableAtOnce** — CmdTab's own setting needs no waiting.
 - **testAnUnavailableIconShowsTheContentWithoutAnchor** — the fallback shows the content once, unanchored.
 - **testTheSettleDeadlineFallsBackWithoutAnotherEvent** — the deadline alone triggers the fallback.
 - **testOnboardingWaitsForAUsableAnchorAndShowsOnceAfterLayout** — the request waits, shows on the first

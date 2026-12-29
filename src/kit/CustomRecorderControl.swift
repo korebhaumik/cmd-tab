@@ -77,7 +77,7 @@ class CustomRecorderControl: RecorderControl {
     }
 
     private func reservedMessage(_ labels: String) -> String {
-        return String(format: NSLocalizedString("macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. AltTab cannot use them.\n\nYour change would assign one of these to: %@.", comment: ""), labels)
+        return String(format: NSLocalizedString("macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. CmdTab cannot use them.\n\nYour change would assign one of these to: %@.", comment: ""), labels)
     }
 
     private func conflictMessage(_ labels: [String]) -> String {

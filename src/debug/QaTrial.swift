@@ -60,7 +60,7 @@ enum QaTrial {
             Scenario(title: "Day 13 · Menu bar badge", next: "The menu bar icon shows the badge") {
                 start(day: 13)
             },
-            Scenario(title: "Day 14 · Trial ends in 1 minute, AltTab still running", next: "Wait a minute, then Alt-Tab: last Pro session, then the trial-ended popover") {
+            Scenario(title: "Day 14 · Trial ends in 1 minute, CmdTab still running", next: "Wait a minute, then Alt-Tab: last Pro session, then the trial-ended popover") {
                 start(day: 14)
                 QaLifecycleEnvironment.menuClockOffset += 86400 - 60
                 ProTransitionManager.shared.onAppLaunchComplete()

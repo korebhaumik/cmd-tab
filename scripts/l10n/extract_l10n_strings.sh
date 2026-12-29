@@ -6,7 +6,7 @@ fileDirectory="resources/l10n"
 stringsFile="$fileDirectory/Localizable.strings"
 
 rm $stringsFile
-svgDirectory="$(mktemp -d "${TMPDIR:-/tmp}/alttab-svg-strings.XXXXXX")"
+svgDirectory="$(mktemp -d "${TMPDIR:-/tmp}/cmdtab-svg-strings.XXXXXX")"
 trap 'rm -rf "$svgDirectory"' EXIT
 python3 scripts/l10n/svg_strings.py > "$svgDirectory/IllustrationStrings.swift"
 # generate fresh Localizable.strings in a single genstrings run: a second run with -a appends keys it already wrote instead of merging them

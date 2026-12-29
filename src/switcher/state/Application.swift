@@ -98,7 +98,7 @@ class Application: NSObject {
         executableURL = runningApplication.executableURL
         debugId = "(pid:\(state.pid) \(state.bundleIdentifier ?? bundleURL?.absoluteString ?? executableURL?.absoluteString ?? state.localizedName))"
         super.init()
-        // debug, not info: this fires for EVERY running process AltTab tracks, so at launch it printed ~50
+        // debug, not info: this fires for EVERY running process CmdTab tracks, so at launch it printed ~50
         // lines of daemons and agents that can never appear in the switcher (PowerChime, loginwindow,
         // AXVisualSupportAgent…). A process listing is not what a bug report needs; `DebugProfile` already
         // reports the count, and `RunningApplicationsEvents` logs launches and quits.
@@ -127,7 +127,7 @@ class Application: NSObject {
     /// Observing an `NSRunningApplication` property makes AppKit subscribe to a LaunchServices notification
     /// callback, and when that subscription fails AppKit raises NSInternalInconsistencyException
     /// ("Failed to register for runningApplicationNotificationCallback") instead of returning, which
-    /// terminated AltTab from `init`. Losing an observer only costs the mirror's freshness: the value
+    /// terminated CmdTab from `init`. Losing an observer only costs the mirror's freshness: the value
     /// seeded above stands, and `RunningApplicationsEvents` still sees launches and quits.
     private func observeMirror<Value>(_ keyPath: KeyPath<NSRunningApplication, Value>,
                                       _ handler: @escaping (NSRunningApplication, NSKeyValueObservedChange<Value>) -> Void) -> NSKeyValueObservation? {

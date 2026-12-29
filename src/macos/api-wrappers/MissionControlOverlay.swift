@@ -22,7 +22,7 @@ enum MissionControlOverlay {
     /// **Stage Manager, measured 2026-09-17 and 2026-09-26 on 26A428.** Its own surfaces are one 66×82
     /// `App Icon Window` per stage and a `Gesture Blocking Overlay` at level 0, and a full-screen
     /// `Event Shield Window` at the desktop-icon level, at rest, through every hover of the strip, while
-    /// switching stages and while AltTab is up. Some machines have that icon at the shield's level
+    /// switching stages and while CmdTab is up. Some machines have that icon at the shield's level
     /// instead (see `gesture`); what raises it there was not reproduced.
     ///
     /// Show Desktop is the one it hides: with Stage Manager on, macOS draws no `ShowDesktopOverlay` at all

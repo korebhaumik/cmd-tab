@@ -8,7 +8,7 @@
 "4-finger Vertical Swipe" = "Balayage vertical à 4 doigts";
 "A debug profile (versions, settings, hardware) is attached to help diagnose the issue." = "Un profil de débogage (versions, réglages, matériel) est joint pour aider à diagnostiquer le problème.";
 "A little time." = "Un instant.";
-"A new version of AltTab is available" = "Une nouvelle version d'AltTab est disponible";
+"A new version of CmdTab is available" = "Une nouvelle version de CmdTab est disponible";
 "About %@" = "À propos de %@";
 "Accessibility" = "Accessibilité";
 "Activate" = "Activer";
@@ -31,18 +31,18 @@
 "All Windows" = "Toutes les fenêtres";
 "Allowed" = "Autorisé";
 "Alphabetical Order" = "Ordre alphabétique";
-"AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "AltTab a planté lors de votre dernière utilisation. Envoyer un rapport de plantage aidera à résoudre le problème";
-"AltTab doesn’t support app-specific access. Click %@" = "AltTab ne prend pas en charge l’accès limité à certaines apps\nCliquez sur %@";
-"AltTab is ready" = "AltTab est prêt";
-"AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab fonctionne sans l'autorisation d'enregistrement de l'écran. %@ ne s'afficheront pas.";
-"AltTab needs access to all apps to switch between their windows." = "AltTab a besoin d’accéder à toutes les apps pour passer d’une fenêtre à l’autre.";
-"AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "Le fichier de réglages d'AltTab est un lien symbolique. macOS ne prend pas en charge les liens symboliques pour les réglages. Veuillez utiliser un fichier valide au lieu d'un lien symbolique ici :";
-"AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "Le fichier de réglages d'AltTab n'est pas accessible en écriture par votre compte. Veuillez corriger le propriétaire et les autorisations du fichier ici :";
-"AltTab Pro" = "AltTab Pro";
-"AltTab requires some permissions" = "AltTab a besoin de quelques autorisations";
-"AltTab requires this permission to focus windows for you." = "AltTab a besoin de cette autorisation pour mettre les fenêtres au premier plan.";
-"AltTab requires this permission to show you pictures of each window." = "AltTab a besoin de cette autorisation pour vous montrer un aperçu de chaque fenêtre.";
-"AltTab will show if the window is currently minimized or fullscreen with a status icon." = "AltTab indique avec une icône d'état si la fenêtre est réduite ou en plein écran.";
+"CmdTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "CmdTab a planté lors de votre dernière utilisation. Envoyer un rapport de plantage aidera à résoudre le problème";
+"CmdTab doesn’t support app-specific access. Click %@" = "CmdTab ne prend pas en charge l’accès limité à certaines apps\nCliquez sur %@";
+"CmdTab is ready" = "CmdTab est prêt";
+"CmdTab is running without Screen Recording permissions. %@ won’t show." = "CmdTab fonctionne sans l'autorisation d'enregistrement de l'écran. %@ ne s'afficheront pas.";
+"CmdTab needs access to all apps to switch between their windows." = "CmdTab a besoin d’accéder à toutes les apps pour passer d’une fenêtre à l’autre.";
+"CmdTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "Le fichier de réglages de CmdTab est un lien symbolique. macOS ne prend pas en charge les liens symboliques pour les réglages. Veuillez utiliser un fichier valide au lieu d'un lien symbolique ici :";
+"CmdTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "Le fichier de réglages de CmdTab n'est pas accessible en écriture par votre compte. Veuillez corriger le propriétaire et les autorisations du fichier ici :";
+"CmdTab Pro" = "CmdTab Pro";
+"CmdTab requires some permissions" = "CmdTab a besoin de quelques autorisations";
+"CmdTab requires this permission to focus windows for you." = "CmdTab a besoin de cette autorisation pour mettre les fenêtres au premier plan.";
+"CmdTab requires this permission to show you pictures of each window." = "CmdTab a besoin de cette autorisation pour vous montrer un aperçu de chaque fenêtre.";
+"CmdTab will show if the window is currently minimized or fullscreen with a status icon." = "CmdTab indique avec une icône d'état si la fenêtre est réduite ou en plein écran.";
 "Always" = "Toujours";
 "Always send crash reports" = "Toujours envoyer les rapports de plantage";
 "and press" = "et appuyer sur";
@@ -134,7 +134,7 @@
 "Fullscreen/Defullscreen window" = "Mettre/Quitter le plein écran";
 "General" = "Général";
 "Gesture" = "Geste";
-"Get more from AltTab with Pro" = "Profitez davantage d'AltTab avec Pro";
+"Get more from CmdTab with Pro" = "Profitez davantage de CmdTab avec Pro";
 "Get Pro" = "Obtenir Pro";
 "Get Pro for this version" = "Obtenir Pro pour cette version";
 "Get Pro to keep these features" = "Passez à Pro pour garder ces fonctionnalités";
@@ -144,7 +144,7 @@
 "Grant permission" = "Accorder l'autorisation";
 "Group apps" = "Grouper les apps";
 "Group tabs" = "Grouper les onglets";
-"Help improve AltTab" = "Aidez à améliorer AltTab";
+"Help improve CmdTab" = "Aidez à améliorer CmdTab";
 "Hide" = "Masquer";
 "Hide colored circles on mouse hover" = "Masquer les cercles colorés au survol de la souris";
 "Hide Space number labels" = "Masquer les numéros de Bureau";
@@ -171,12 +171,12 @@
 "Large" = "Grand";
 "Later" = "Plus tard";
 "License doesn't cover this version" = "La licence ne couvre pas cette version";
-"License will remain valid and usable to activate AltTab on any machine" = "La licence restera valide et utilisable pour activer AltTab sur n'importe quelle machine";
+"License will remain valid and usable to activate CmdTab on any machine" = "La licence restera valide et utilisable pour activer CmdTab sur n'importe quelle machine";
 "Light" = "Clair";
 "Lost your license key?" = "Clé de licence perdue ?";
 "Lunch" = "Déjeuner";
 "Machine %@" = "Machine %@";
-"macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. AltTab cannot use them.\n\nYour change would assign one of these to: %@." = "macOS réserve ⌘⌥⎋, ⌘⌥⇧⎋ et ⌘⌥⇧⌃⎋ pour Forcer à quitter et ils ne peuvent pas être réaffectés. AltTab ne peut pas les utiliser.\n\nVotre modification en affecterait un à : %@.";
+"macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. CmdTab cannot use them.\n\nYour change would assign one of these to: %@." = "macOS réserve ⌘⌥⎋, ⌘⌥⇧⎋ et ⌘⌥⇧⌃⎋ pour Forcer à quitter et ils ne peuvent pas être réaffectés. CmdTab ne peut pas les utiliser.\n\nVotre modification en affecterait un à : %@.";
 "Manage activations, view receipts, etc" = "Gérer les activations, consulter les reçus, etc.";
 "Maybe later" = "Peut-être plus tard";
 "Medium" = "Moyen";
@@ -209,7 +209,7 @@
 "Paste your license key:" = "Collez votre clé de licence :";
 "Photos" = "Photos";
 "Pick a machine to deactivate so you can activate here." = "Choisissez une machine à désactiver pour pouvoir activer ici.";
-"Please drag AltTab into the Applications folder manually." = "Veuillez glisser AltTab manuellement dans le dossier Applications.";
+"Please drag CmdTab into the Applications folder manually." = "Veuillez glisser CmdTab manuellement dans le dossier Applications.";
 "Please fill in the form" = "Veuillez remplir le formulaire";
 "press" = "appuyer";
 "Press %@" = "Appuyez sur %@";
@@ -242,7 +242,7 @@
 "Screen including menu bar" = "Écran avec la barre des menus";
 "Screen including mouse" = "Écran avec la souris";
 "Screen Recording" = "Enregistrement de l'écran";
-"Screen showing AltTab" = "Écran affichant AltTab";
+"Screen showing CmdTab" = "Écran affichant CmdTab";
 "Search" = "Recherche";
 "Search — find a window by typing" = "Recherche — trouvez une fenêtre en saisissant";
 "Searches started during your trial: %@" = "Recherches commencées pendant votre essai : %@";
@@ -345,7 +345,7 @@
 "Welcome to %@" = "Bienvenue dans %@";
 "What did you expect? What happened? Steps to reproduce…" = "Qu'attendiez-vous ? Que s'est-il passé ? Étapes pour reproduire…";
 "What happened, and what did you expect?" = "Que s'est-il passé et qu'attendiez-vous ?";
-"What would make AltTab more useful for you?" = "Qu'est-ce qui rendrait AltTab plus utile pour vous ?";
+"What would make CmdTab more useful for you?" = "Qu'est-ce qui rendrait CmdTab plus utile pour vous ?";
 "When disabled, avoids the macOS purple screen-recording indicator, and avoids flickers when playing DRM video. Thumbnails will be less up-to-date." = "Lorsque désactivé, évite l'indicateur violet d'enregistrement de l'écran de macOS et les scintillements lors de la lecture de vidéo DRM. Les vignettes seront moins à jour.";
 "When fullscreen" = "En plein écran";
 "When no open window" = "Sans fenêtre ouverte";
@@ -365,22 +365,22 @@
 "You can change it anytime in Settings" = "Vous pouvez le changer à tout moment dans Réglages";
 "You can’t undo this action." = "Vous ne pouvez pas annuler cette action.";
 "You may need to disable some conflicting system gestures" = "Vous devrez peut-être désactiver certains gestes système conflictuels";
-"You reached for AltTab Pro this week" = "Vous avez eu besoin d'AltTab Pro cette semaine";
+"You reached for CmdTab Pro this week" = "Vous avez eu besoin de CmdTab Pro cette semaine";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "Vous utilisez la v%1$@. La v%2$@ est disponible. Le bug que vous rencontrez est peut-être déjà corrigé — mettez à jour d'abord et vérifiez avant de signaler.";
-"Your AltTab Pro trial has ended" = "Votre essai d'AltTab Pro est terminé";
+"Your CmdTab Pro trial has ended" = "Votre essai de CmdTab Pro est terminé";
 "Your feedback will be submitted as a public GitHub issue." = "Votre commentaire sera envoyé sous forme de ticket GitHub public.";
-"Your Pro trial starts when AltTab is ready" = "Votre essai Pro commence quand AltTab est prêt";
-"Your settings reset every time AltTab restarts." = "Vos réglages sont réinitialisés à chaque redémarrage d'AltTab.";
+"Your Pro trial starts when CmdTab is ready" = "Votre essai Pro commence quand CmdTab est prêt";
+"Your settings reset every time CmdTab restarts." = "Vos réglages sont réinitialisés à chaque redémarrage de CmdTab.";
 
 /* Startup recovery */
-"AltTab couldn’t start." = "AltTab n’a pas pu démarrer.";
+"CmdTab couldn’t start." = "CmdTab n’a pas pu démarrer.";
 
 /* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab n’a pas pu accéder au clavier ou à la souris. Vous pouvez réessayer ou quitter AltTab.";
+"CmdTab couldn’t access the keyboard or mouse. You can try again or quit CmdTab." = "CmdTab n’a pas pu accéder au clavier ou à la souris. Vous pouvez réessayer ou quitter CmdTab.";
 
 /* Startup recovery */
 "Try again" = "Réessayer";
-"AltTab Pro is still here" = "AltTab Pro est toujours là";
+"CmdTab Pro is still here" = "CmdTab Pro est toujours là";
 "Not now" = "Pas maintenant";
 "Search, extra shortcuts and App Icons are a one-time purchase away." = "La recherche, les raccourcis supplémentaires et les icônes d’apps sont disponibles avec un achat unique.";
-"You've used AltTab %@ times over the last %d months." = "Vous avez utilisé AltTab %1$@ fois au cours des %2$d derniers mois.";
+"You've used CmdTab %@ times over the last %d months." = "Vous avez utilisé CmdTab %1$@ fois au cours des %2$d derniers mois.";

@@ -51,7 +51,7 @@ the selected window without clicking. I-27 keeps the same-app path independent.
   touch already covers it
 - a repair runs under the intent it repairs and allocates no generation, so it cannot supersede that intent
   or provoke a further repair
-- a focus this policy cannot re-assert — AltTab's own window, or a windowless app, which `Window.focus()`
+- a focus this policy cannot re-assert — CmdTab's own window, or a windowless app, which `Window.focus()`
   reaches without a target wid — still supersedes what is pending, with nothing to repair to
 
 The window order does not follow the intent: it follows what the OS reports once an operation or a repair
@@ -68,7 +68,7 @@ another window of the same app on a different desktop.
 
 ## What is still awaited
 
-A request also records that AltTab is now waiting to hear where focus landed, until the read answers for that
+A request also records that CmdTab is now waiting to hear where focus landed, until the read answers for that
 app (`heardBack`) or `repairHorizon` passes — an operation that bailed before its read never answers at all.
 It has one reader, and that reader does not write the order from the request either. Attention leaves the
 app's cached answer out of the activation this focus provokes: the cached answer is about the window being
@@ -89,9 +89,9 @@ scheduler's backoff (200ms, 1s, 2s, then every 5s), within its 60-second retry b
 (2026-10-21) with Finder stopped for 5s after an alt-tab: the read timed out and the order never moved; with
 the read asked again, it landed on the first try after Finder resumed.
 
-Nothing else in AltTab may act on a switch it has not heard back about. A second alt-tab that beats the
+Nothing else in CmdTab may act on a switch it has not heard back about. A second alt-tab that beats the
 answer finds the order unmoved and picks the same window again, which is what the user sees on screen
-anyway: two switches into the same window rather than a toggle AltTab cannot yet know it owes.
+anyway: two switches into the same window rather than a toggle CmdTab cannot yet know it owes.
 
 Un-minimizing (step 0) is the one step that runs before the operation has touched the screen, and a supersede
 caught there owes nothing. Counting the restore as a z-order move and repairing on that exit was tried and
@@ -116,14 +116,14 @@ In the reporter's captures (macOS 26.6.2, Zoom, Finder, Terminal) the target app
 returned success, yet another app's window stayed above the target from +30ms to +150ms after the switch, and
 nothing moved it on its own. A second raise brought the target forward every time.
 
-So 150ms after the operation, AltTab reads the on-screen order once. It raises the target again when the same
+So 150ms after the operation, CmdTab reads the on-screen order once. It raises the target again when the same
 intent is still current, the target's app is still front, and a visible normal-level window from another app
 overlaps the target from above. It repeats only the raise: the front-switch has visibly landed, and the
 key-window click is not something to post twice. A correct order, a newer focus request, another app in
 front, a transparent or floating window, a window that does not overlap, or one of the target app's own
 windows leaves the switch alone. Immediately before the delayed raise executes, a bounded read must still
 name the target as the focused window of the frontmost app. Native clicks and Cmd-Tab do not create an
-AltTab generation, so the generation alone is insufficient. An unknown focused window or an execution
+CmdTab generation, so the generation alone is insufficient. An unknown focused window or an execution
 more than one second after verification was scheduled cancels the repair. The freshly read element is
 raised once; there is no stale-element retry that could outlive that check.
 
@@ -139,7 +139,7 @@ focus. `testDeferredRaiseStopsAfterTheDeadlineOrANewerAltTab` covers delayed and
 - **testASupersededOpThatAlreadyReorderedAsksForARepair** — the case a bail alone misses: the older
   operation's raise already landed, so the newest intent has to be re-asserted.
 - **testASupersededOpThatNeverReorderedAsksForNoRepair** — it stopped before touching the screen, so there is
-  nothing to undo and AltTab does not re-front for free.
+  nothing to undo and CmdTab does not re-front for free.
 - **testTheCurrentOpAsksForNoRepair** — the ordinary single switch emits nothing.
 - **testARepairIsRefusedOnceTheIntentIsStale** — past `repairHorizon` the user has moved on, and a repair
   would take the front away from them.

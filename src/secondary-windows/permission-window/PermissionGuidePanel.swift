@@ -5,7 +5,7 @@ enum PermissionGuideControl: String {
 
     var title: String {
         switch self {
-        case .appEntry: return "AltTab"
+        case .appEntry: return "CmdTab"
         case .plus: return "+"
         case .minus: return "−"
         case .ok: return PermissionGuide.okButton
@@ -102,7 +102,7 @@ private final class GuideAppEntry: NSView {
     init() {
         super.init(frame: .zero)
         let icon = NSImageView(image: NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath))
-        let name = NSTextField(labelWithString: "AltTab")
+        let name = NSTextField(labelWithString: "CmdTab")
         name.font = .systemFont(ofSize: 13)
         name.sizeToFit()
         let labelSize = CGSize(width: ceil(name.frame.width) + 6, height: ceil(name.frame.height) + 2)

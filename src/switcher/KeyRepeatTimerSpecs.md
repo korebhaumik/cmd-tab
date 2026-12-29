@@ -6,14 +6,14 @@
 key-repeat. `KeyRepeatTimer` owns the `DispatchSource`
 timer; on each tick it asks this kernel whether the tick should actually advance the selection.
 
-AltTab supplies repeats for the global next-window shortcut (except Escape) and for a
+CmdTab supplies repeats for the global next-window shortcut (except Escape) and for a
 modifier-only previous-window shortcut. The timer is armed at
 show-invoke time with the user's `InitialKeyRepeat` delay + `KeyRepeat` rate.
 
 ## The problem it guards (why gate on visibility)
 
 When the user summons the switcher right after a fullscreen/Space transition, the WindowServer is busy
-settling the transition and can't paint AltTab's `.canJoinAllSpaces` panel until it finishes — the
+settling the transition and can't paint CmdTab's `.canJoinAllSpaces` panel until it finishes — the
 panel's pixels can land ~500ms after the timer was armed. The timer's background `DispatchSource`
 keeps ticking through that gap; the queued ticks then all fire the instant the panel appears and jump
 the selection several tiles, with no input from the user (they'd pressed once and were waiting for the

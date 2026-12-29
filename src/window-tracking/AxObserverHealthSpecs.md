@@ -55,7 +55,7 @@ decisions, and cancelling the generation synchronously on teardown.
 - Invalid UI element and invalid observer invalidate outstanding completion tokens, advance the observer
   generation, preserve known unsupported capabilities, and require a rebuild.
 - Invalid argument and generic failure degrade the PID and enter sparse cooldown.
-- A process can reject a subscription with API-disabled even though AltTab has full Accessibility access.
+- A process can reject a subscription with API-disabled even though CmdTab has full Accessibility access.
   Use the last permission decision from the permissions monitor. With full access only the refusing
   capability backs off, and newly opened apps can still report focus changes (S-02, S-06).
 - Without full access the error is global. Every existing, newly started, or replacement PID reflects the global

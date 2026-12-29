@@ -115,6 +115,6 @@ Coverage spans the grid, tile presentation and the actual AppKit panel.
   keeps its top center fixed.
 - `AppearanceTests` covers the tile size bounds in landscape and portrait and fallback geometry when a
   thumbnail, window size or capture permission is missing. `TilePoolTests` covers the pool at launch and
-  growth. `CoalescedWorkTests` covers published grid navigation and wrap. AltTab QA U-23 selects a tile
+  growth. `CoalescedWorkTests` covers published grid navigation and wrap. CmdTab QA U-23 selects a tile
   whose row edge changed after a size switch and checks its displayed label frame. WL-25 compares drawn
   frames after multiline title changes, and DB-06 checks the icon style when switching shortcut slots.

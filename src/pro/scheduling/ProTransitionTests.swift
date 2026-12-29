@@ -421,7 +421,7 @@ final class ProTransitionTests: XCTestCase {
 
     // MARK: - Full flow: post-expiration switcher trigger user
 
-    /// Engaged user (e.g. `.titles` configured pre-trial). On Day 15, opens AltTab → free-pass + [C] queued.
+    /// Engaged user (e.g. `.titles` configured pre-trial). On Day 15, opens CmdTab → free-pass + [C] queued.
     func testFullFlow_postExpirationSwitcherTrigger() {
         var s = S.fresh()
         s.hasSeenWelcome = true
@@ -446,7 +446,7 @@ final class ProTransitionTests: XCTestCase {
         XCTAssertEqual(ProTransitionManagerTestable.evaluateTimedAction(s), .none)
     }
 
-    /// Non-engaged user (e.g. only `.auto` size, or no Pro feature at all). On Day 15, opens AltTab
+    /// Non-engaged user (e.g. only `.auto` size, or no Pro feature at all). On Day 15, opens CmdTab
     /// → free-pass + [C] queued (with `.nonEngaged` reason). [D] is then suppressed.
     func testFullFlow_nonEngagedUser() {
         var s = S.fresh()

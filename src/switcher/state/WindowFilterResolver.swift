@@ -23,7 +23,7 @@ enum WindowFilterResolver {
                            hideMinimized: Bool = false,          // showMinimizedWindows == .hide
                            onlyVisibleSpaces: Bool = false,      // spacesToShow == .visible
                            onlyNonVisibleSpaces: Bool = false,   // spacesToShow == .nonVisible
-                           onlyPreferredScreen: Bool = false,    // screensToShow == .showingAltTab
+                           onlyPreferredScreen: Bool = false,    // screensToShow == .showingCmdTab
                            separateTabs: Bool = false,           // groupTabs == .separateWindows
                            frontmostPid: pid_t? = nil,
                            pidUnderCursor: pid_t? = nil,         // nil: nothing is under the cursor
@@ -65,7 +65,7 @@ enum WindowFilterResolver {
     }
 
     /// The app owning the frontmost window drawn at `point`, given the WindowServer's on-screen windows front
-    /// to back. Only the normal window layer counts: the menu bar, the Dock, AltTab's own panels and screen
+    /// to back. Only the normal window layer counts: the menu bar, the Dock, CmdTab's own panels and screen
     /// overlays all sit above it, and a fully transparent window draws nothing the user could point at.
     static func pidUnderCursor(_ point: CGPoint, _ frontToBack: [OnScreenWindow]) -> pid_t? {
         frontToBack.first { $0.layer == 0 && $0.alpha > 0 && $0.bounds.contains(point) }?.pid

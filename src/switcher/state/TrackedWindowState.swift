@@ -882,7 +882,7 @@ struct WsWindowSnapshot: Equatable {
     /// don't care keep building snapshots as before. Prompt on the way in, LATE on the way out — the reducer
     /// applies the staleness rule, not the caller.
     var isMinimized: Bool = false
-    /// WindowServer compositing alpha, on the batched query AltTab already issues. `0` is one of the two
+    /// WindowServer compositing alpha, on the batched query CmdTab already issues. `0` is one of the two
     /// phantom families EXACTLY (Outlook reminders, #5170/#5448), where every other route to it is an
     /// inference — and it is the family AX cannot see at all, since such a window is listed as an ordinary
     /// `AXStandardWindow`. Defaults to 1 (opaque) so a fixture that does not care decides nothing.
@@ -951,7 +951,7 @@ enum ReducerInput: Equatable {
                       placedByWindowServer: Set<CGWindowID>, topologyChanged: Bool)
     /// An AX `kAXFocusedWindow` read landed. `viaActivationRead` means the attention model requested the
     /// bounded read for a factless activation; false means the per-app discovery seed (`Window.checkIfFocused`)
-    /// or the read after AltTab's own focus (`WindowServerEvents.readFocusedWindowAfterFocusing`).
+    /// or the read after CmdTab's own focus (`WindowServerEvents.readFocusedWindowAfterFocusing`).
     case axFocusedWindowRead(pid: pid_t, wid: CGWindowID, viaActivationRead: Bool)
     /// The bounded `kAXFocusedWindow` read an activation asked for came back with nothing — the app is wedged,
     /// or genuinely has no focused window (`WindowServerEvents.readFocusedWindowOnActivation`). Reported rather than
@@ -969,11 +969,11 @@ enum ReducerInput: Equatable {
     /// all includes them) — the phantom-detection pass (`Applications.applyPhantomVerdict`).
     case cgsWindowListsRead(visible: Set<CGWindowID>, all: Set<CGWindowID>, queried: Set<CGWindowID>)
     /// Screen stacking, top-most first, from the blocking CGS query the very first summon fires off-main
-    /// (`Windows.sortByLevel`). The order to fall back on for windows AltTab has never seen focused.
+    /// (`Windows.sortByLevel`). The order to fall back on for windows CmdTab has never seen focused.
     case zOrderRead(widsTopFirst: [CGWindowID])
 
     /// **The attention reducer committed a real-window decision.** A click or
-    /// Cmd+` naming its target, or an app answering which of its windows it considers focused. AltTab's own
+    /// Cmd+` naming its target, or an app answering which of its windows it considers focused. CmdTab's own
     /// switch is not on that list: it moves the order when the OS reports it, like any other switch. Physical events reach the model through their own cases and change
     /// visibility, geometry, membership and Space — never this.
     /// `wid` is where attention lands — the tile the user ends up on. `observed` is the window the provider

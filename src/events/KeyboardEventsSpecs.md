@@ -50,17 +50,17 @@ the resulting actions.
   **not** focus the window on release (it enters search instead).
 - Switching directly from one shortcut slot to another is handled.
 - **Escape**: while the switcher is active (e.g. Option held), Escape fires the cancel shortcut; when the
-  switcher is closed, Escape does nothing (AltTab doesn't swallow it).
+  switcher is closed, Escape does nothing (CmdTab doesn't swallow it).
 - Dismissal ends logical session state immediately, but postpones AppKit and event-tap cleanup until
   the panel has released the keyboard, including when focus or a fade is still pending. A new summon
   cancels stale cleanup; its preference refresh uses the new session's state. Golden Gate scenarios
   S-20 through S-23 check that typing resumes after the selected window has focus.
-- Once dismissal starts, AltTab silently discards keys still delivered to its panel, including a key that
+- Once dismissal starts, CmdTab silently discards keys still delivered to its panel, including a key that
   itself settles a delayed shortcut release. It neither acts on those keys nor sends them to the target.
-  Keys that macOS delivers to another app are outside AltTab's local monitor. A new summon or an AltTab
+  Keys that macOS delivers to another app are outside CmdTab's local monitor. A new summon or a CmdTab
   secondary window ends the dismissal state so their own input works normally.
   An Escape discarded this way still closes the blocked-feature gate, which takes no focus and so can
-  leave AltTab receiving the key meant for it.
+  leave CmdTab receiving the key meant for it.
 
 ## Test scenarios
 
@@ -83,7 +83,7 @@ the resulting actions.
 - **testInputLogDoesNotLetALateKeyDownPoisonTheNextGesture** — a passive-tap key-down that arrives after Carbon claimed it is consumed instead of shifting every later pairing.
 - **testLiveOptionReadCannotOvertakeTheNextPhysicalTab** checks that a newer live modifier reading leaves a registered hold open until its input arrives or the existing missing-event recovery runs.
 - **testNewOptionHoldDoesNotDelayThePreviousRelease** checks the boundary between two distinct holds.
-- **testDisplayDelayUsesTheTimestampOfThePressCarbonClaimed** exercises the pairing between a registered summon and the physical key-down that starts its display delay. If the tap missed the press, the delay starts when AltTab schedules the display. An expired delay still lets a completed gesture dismiss its session. First-launch window discovery retains its own grace.
+- **testDisplayDelayUsesTheTimestampOfThePressCarbonClaimed** exercises the pairing between a registered summon and the physical key-down that starts its display delay. If the tap missed the press, the delay starts when CmdTab schedules the display. An expired delay still lets a completed gesture dismiss its session. First-launch window discovery retains its own grace.
 - **testThreeQueuedTabsUnderOneReleasedOptionCommitOnce** checks a single release arriving with two registered hotkeys still pending.
 - **testSwallowedContinuationExpiresWithoutClaimingTheNextPress** checks that an unreported continuation can expire and a claimed press is recorded even when Carbon arrives first.
 - **testInputLogIgnoresAutoRepeatsSoAHeldTabDoesNotShiftLaterPairs** — a held Tab's OS auto-repeats are not logged (Carbon never reports them), so two pairs delayed after the hold still each pair with their own release.
@@ -101,6 +101,6 @@ the resulting actions.
 
 The held-command tests cover both main-loop drain orders, exact destinations through a catalogue change,
 an AppKit event overtaking either tap or Carbon, a later Carbon gesture, a swallowed burst, late delivery
-after reopening, remapped keys, Caps Lock and an absorbed Escape. AltTab QA U-18 through U-22 exercise
-close/quit, interception, AltTab’s own About window and navigation preceding a close in a stalled session.
+after reopening, remapped keys, Caps Lock and an absorbed Escape. CmdTab QA U-18 through U-22 exercise
+close/quit, interception, CmdTab’s own About window and navigation preceding a close in a stalled session.
 U-24 closes the target externally while W is queued and checks that both neighbouring windows survive.

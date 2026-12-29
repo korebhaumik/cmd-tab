@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check app and vendored UI translations against AltTab's supported languages."""
+"""Check app and vendored UI translations against CmdTab's supported languages."""
 import json
 from pathlib import Path
 import re
@@ -22,7 +22,7 @@ def formats(value):
 
 
 def extracted_keys():
-    with tempfile.TemporaryDirectory(prefix='alttab-l10n-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='cmdtab-l10n-') as temporary:
         folder = Path(temporary)
         artwork = folder / 'IllustrationStrings.swift'
         artwork.write_bytes(subprocess.check_output([sys.executable, str(ROOT / 'scripts/l10n/svg_strings.py')]))

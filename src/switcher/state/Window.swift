@@ -280,8 +280,8 @@ class Window {
             NSSound.beep()
             return
         }
-        if let altTabWindow = altTabWindow() {
-            altTabWindow.close()
+        if let cmdTabWindow = cmdTabWindow() {
+            cmdTabWindow.close()
             return
         }
         guard let element = axUiElement else { return }
@@ -314,7 +314,7 @@ class Window {
     /// element to write to, so it fails safely with the same beep an ineligible window gets rather than
     /// force-unwrapping nil.
     func canBeMinDeminOrFullscreened() -> Bool {
-        return !self.isWindowlessApp && !self.isTabbed && (axUiElement != nil || altTabWindow() != nil)
+        return !self.isWindowlessApp && !self.isTabbed && (axUiElement != nil || cmdTabWindow() != nil)
     }
 
     func minDemin() {
@@ -322,8 +322,8 @@ class Window {
             NSSound.beep()
             return
         }
-        if let altTabWindow = altTabWindow() {
-            self.isMinimized ? altTabWindow.deminiaturize(nil) : altTabWindow.miniaturize(nil)
+        if let cmdTabWindow = cmdTabWindow() {
+            self.isMinimized ? cmdTabWindow.deminiaturize(nil) : cmdTabWindow.miniaturize(nil)
             return
         }
         guard let element = axUiElement else { return }
@@ -349,8 +349,8 @@ class Window {
             NSSound.beep()
             return
         }
-        if let altTabWindow = altTabWindow() {
-            altTabWindow.toggleFullScreen(nil)
+        if let cmdTabWindow = cmdTabWindow() {
+            cmdTabWindow.toggleFullScreen(nil)
             return
         }
         guard let element = axUiElement else { return }
@@ -365,12 +365,12 @@ class Window {
     func focus(_ onFronted: @escaping () -> Void = {}) {
         MainThreadStall.step()
         if application.pid == getpid(), !self.isWindowlessApp {
-            guard let altTabWindow = altTabWindow(),
-                  altTabWindow.isVisible || altTabWindow.isMiniaturized || App.shared.isHidden else { return onFronted() }
+            guard let cmdTabWindow = cmdTabWindow(),
+                  cmdTabWindow.isVisible || cmdTabWindow.isMiniaturized || App.shared.isHidden else { return onFronted() }
             FocusIntents.shared.supersede()
             App.shared.activate(ignoringOtherApps: true)
-            if altTabWindow.isMiniaturized { altTabWindow.deminiaturize(nil) }
-            altTabWindow.makeKeyAndOrderFront(nil)
+            if cmdTabWindow.isMiniaturized { cmdTabWindow.deminiaturize(nil) }
+            cmdTabWindow.makeKeyAndOrderFront(nil)
             onFronted()
             WindowThumbnails.previewSelectedIfNeeded()
         } else if self.isWindowlessApp || cgWindowId == nil {
@@ -721,13 +721,13 @@ class Window {
         self.isTabbed ? (TabGroup.activeTabSibling(of: self) ?? application.focusedWindow) : self
     }
 
-    private func altTabWindow() -> NSWindow? {
+    private func cmdTabWindow() -> NSWindow? {
         guard let window = nativeWindow, let wid = cgWindowId, Windows.byWindowId[wid] === self,
               window.windowNumber == Int(wid) else { return nil }
         return window
     }
 
-    /// Seed the per-app focused-window fact after discovery. An app already frontmost when AltTab starts has
+    /// Seed the per-app focused-window fact after discovery. An app already frontmost when CmdTab starts has
     /// produced no activation or AX focus change, so `kAXFocusedWindow` is the only initial answer (#5665).
     ///
     /// The answer is always recorded as a fact about that process; `AttentionModel` alone decides whether the

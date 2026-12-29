@@ -43,7 +43,7 @@ app's inactive tabs, since no CGS list holds them. Each search belongs to one wi
 locates a candidate. Its off-screen state and position are checked before accepting it for that
 window. Each accepted tab consumes one occurrence of its title. The search walks past tabs that
 belong to another window, even if they have all the requested titles. That other window can
-later discover them from its own cursor. AltTab QA C-15 and C-16 exercise these cases with Finder.
+later discover them from its own cursor. CmdTab QA C-15 and C-16 exercise these cases with Finder.
 
 Captured live (2026-08-01): the scan run for window A adopted a tab of window B. Nothing broke
 immediately — a non-representative member is simply hidden — but when the user later switched to that tab it

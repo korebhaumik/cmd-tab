@@ -14,7 +14,7 @@ class App: AppCenterApplication {
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as! String
     static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as! String
     static let licence = Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as! String
-    static let repository = "https://github.com/lwouis/alt-tab-macos"
+    static let repository = "https://github.com/korebhaumik/cmd-tab"
     static let appIcon: CGImage = {
         let url = Bundle.main.url(forResource: "app", withExtension: "png")!
         let source = CGImageSourceCreateWithURL(url as CFURL, nil)!
@@ -53,7 +53,7 @@ class App: AppCenterApplication {
 
     /// we put application code here which should be executed on init() and Preferences change
     /// The switcher UI only exists once permissions are granted. Activating a license through the
-    /// `alt-tab://activate` url launches the app and can land its callback before that, so we bail
+    /// `com.korebhaumik.cmd-tab-macos://activate` url launches the app and can land its callback before that, so we bail
     /// instead of resetting a UI that isn't built yet (`TilesView.reset` traps on `TilesPanel.shared`).
     static func resetPreferencesDependentComponents() {
         guard TilesPanel.shared != nil else { return }
@@ -62,7 +62,7 @@ class App: AppCenterApplication {
 
     static func restart() {
         // we use -n to open a new instance, to avoid calling applicationShouldHandleReopen
-        // we use Bundle.main.bundlePath in case of multiple AltTab versions on the machine
+        // we use Bundle.main.bundlePath in case of multiple CmdTab versions on the machine
         printStackTrace()
         // A successor can register its command port before this process finishes terminating.
         CliEvents.stop()
@@ -630,7 +630,7 @@ class App: AppCenterApplication {
         guard !StartupRecovery.isRecovering else { return }
         // Evaluate the "ignore shortcuts" exception for whatever app is already frontmost at launch (#5842):
         // no didActivateApplication fires for it, so without this an app blacklisted with ignore=.always keeps
-        // AltTab's shortcut registered after an auto-update relaunch until the user switches away and back.
+        // CmdTab's shortcut registered after an auto-update relaunch until the user switches away and back.
         if let frontmostPid = Applications.frontmostPid, let frontmostApp = Applications.findOrCreate(frontmostPid) {
             checkIfShortcutsShouldBeDisabled(frontmostApp.focusedWindow, frontmostApp)
         }
@@ -687,7 +687,7 @@ class App: AppCenterApplication {
         StartupRecovery.becameReady()
         // Start discovery after this launch turn so it can fill the first switcher frame.
         DispatchQueue.main.async { Applications.manuallyRefreshAllWindows() }
-        Logger.info { "Finished launching AltTab" }
+        Logger.info { "Finished launching CmdTab" }
     }
 }
 
@@ -700,7 +700,7 @@ extension App: NSApplicationDelegate {
         #if DEBUG
         MainThreadWatchdog.start()
         #endif
-        Logger.info { "Launching AltTab \(App.version)" }
+        Logger.info { "Launching CmdTab \(App.version)" }
         // Create the background queues first, before anything that can pump the main run loop re-entrantly
         // (the "move to /Applications" modal below, the WindowServer tap's discovery). Window.init reads
         // BackgroundWork.screenshotsQueue (an implicitly-unwrapped optional) via Application.fetchAppIcon, so

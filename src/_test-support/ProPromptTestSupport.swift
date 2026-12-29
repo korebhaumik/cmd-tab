@@ -4,7 +4,7 @@ import Cocoa
 // Persistence, unrelated windows and desktop services are replaced; no test starts the app,
 // changes license defaults, contacts checkout or presents a native window.
 class ProTransitionState {
-    static let suite = "com.lwouis.alt-tab-macos.tests.ProPromptFlow"
+    static let suite = "com.korebhaumik.cmd-tab-macos.tests.ProPromptFlow"
     static let defaults = UserDefaults(suiteName: suite)!
     static let isFreshInstall = false
     var value = ProTransitionManagerTestable.State.fresh()
@@ -34,7 +34,7 @@ class ProTransitionState {
 }
 
 extension App {
-    static let name = "AltTab"
+    static let name = "CmdTab"
     static var hideUiCount = 0
     static func showSecondaryWindow(_ window: NSWindow) {}
     static func hideUi() {

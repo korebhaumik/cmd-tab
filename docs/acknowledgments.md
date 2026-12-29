@@ -1,5 +1,7 @@
 ## Acknowledgments
 
+CmdTab is a modified version of [AltTab](https://github.com/lwouis/alt-tab-macos), under the GPL-3.0 licence.
+
 These third-party libraries are used:
 
 **ShortcutRecorder**

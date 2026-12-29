@@ -6,7 +6,7 @@ enum ProFeatureCopy {
     static let autoSize = NSLocalizedString("Auto Size — larger previews with few windows, more at once with many", comment: "")
     static let extraShortcuts = NSLocalizedString("Up to 9 shortcuts", comment: "")
     static let purchaseTerms = NSLocalizedString("One-time purchase", comment: "Purchase terms shown before opening the website")
-    static let trialSetup = NSLocalizedString("Your Pro trial starts when AltTab is ready", comment: "Permissions setup is not finished")
+    static let trialSetup = NSLocalizedString("Your Pro trial starts when CmdTab is ready", comment: "Permissions setup is not finished")
     static let trialPromise = NSLocalizedString("After that, window switching and thumbnails stay free. Search, extra styles, Auto Size, and additional shortcuts require Pro.", comment: "What remains free after the Pro trial")
 
     static func includedUntil(_ date: Date) -> String {
