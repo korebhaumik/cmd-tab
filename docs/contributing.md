@@ -58,7 +58,7 @@ The `src/` folder groups files by feature, so files that change together live to
 | `src/secondary-windows/`| windows other than the switcher (feedback, permission, debug) |
 | `src/kit/`              | reusable AppKit building blocks (custom buttons, views, controls) |
 | `src/util/`             | generic helpers (background work, throttling, scheduling policy) |
-| `src/api/`              | client for our backend (license and feedback endpoints) |
+| `src/api/`              | client for our backend (license endpoints) |
 | `src/vendors/`          | glue code for vendored libraries (AppCenter, Sparkle, ObjC exception catcher) |
 | `src/debug/`            | benchmarking and QA tooling |
 | `src/_test-support/`    | mocks and helpers shared by the unit tests |

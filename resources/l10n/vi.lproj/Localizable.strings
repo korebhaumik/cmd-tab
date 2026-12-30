@@ -89,7 +89,6 @@
 "Could not move to Applications folder" = "Không thể di chuyển vào thư mục Ứng dụng";
 "Couldn't deactivate that machine" = "Không thể hủy kích hoạt máy đó";
 "Couldn't save your license to the macOS Keychain. Please share the details below with the developer." = "Không thể lưu giấy phép của bạn vào Chuỗi khóa macOS. Vui lòng chia sẻ chi tiết bên dưới với nhà phát triển.";
-"Couldn't submit feedback" = "Không thể gửi phản hồi";
 "Crash reports policy" = "Chính sách báo cáo sự cố";
 "Create GitHub issue" = "Tạo issue trên GitHub";
 "Cursor follows focus" = "Con trỏ theo tiêu điểm";
@@ -257,7 +256,6 @@
 "Send" = "Gửi";
 "Send a crash report?" = "Gửi báo cáo sự cố?";
 "Send feedback" = "Gửi phản hồi";
-"Sending…" = "Đang gửi…";
 "Settings imported" = "Đã nhập cài đặt";
 "Settings…" = "Cài đặt…";
 "Shopping" = "Mua sắm";
@@ -301,7 +299,6 @@
 "That's it" = "Xong rồi";
 "The application needs to restart to apply the imported settings." = "Ứng dụng cần khởi động lại để áp dụng cài đặt đã nhập.";
 "The application needs to restart to apply the language change." = "Ứng dụng cần khởi động lại để áp dụng thay đổi ngôn ngữ.";
-"The server didn't accept the submission. Check your internet connection and try again — your draft is preserved." = "Máy chủ không chấp nhận bản gửi. Vui lòng kiểm tra kết nối internet và thử lại — bản nháp của bạn được giữ lại.";
 "Theme" = "Chủ đề";
 "This license is already activated elsewhere" = "Giấy phép này đã được kích hoạt ở nơi khác";
 "This license is already activated on the maximum number of machines. Deactivate one to continue." = "Giấy phép này đã được kích hoạt trên số máy tối đa. Hãy hủy kích hoạt một máy để tiếp tục.";

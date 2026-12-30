@@ -281,9 +281,6 @@
 "Couldn't save your license to the macOS Keychain. Please share the details below with the developer." = "Couldn't save your license to the macOS Keychain. Please share the details below with the developer.";
 
 /* No comment provided by engineer. */
-"Couldn't submit feedback" = "Couldn't submit feedback";
-
-/* No comment provided by engineer. */
 "Crash reports policy" = "Crash reports policy";
 
 /* No comment provided by engineer. */
@@ -792,9 +789,6 @@
 "Send feedback" = "Send feedback";
 
 /* No comment provided by engineer. */
-"Sending…" = "Sending…";
-
-/* No comment provided by engineer. */
 "Settings imported" = "Settings imported";
 
 /* Menubar option */
@@ -922,9 +916,6 @@
 
 /* No comment provided by engineer. */
 "The application needs to restart to apply the language change." = "The application needs to restart to apply the language change.";
-
-/* No comment provided by engineer. */
-"The server didn't accept the submission. Check your internet connection and try again — your draft is preserved." = "The server didn't accept the submission. Check your internet connection and try again — your draft is preserved.";
 
 /* No comment provided by engineer. */
 "Theme" = "Theme";

@@ -89,7 +89,6 @@
 "Could not move to Applications folder" = "Verschieben in den Programme-Ordner fehlgeschlagen";
 "Couldn't deactivate that machine" = "Dieser Computer konnte nicht deaktiviert werden";
 "Couldn't save your license to the macOS Keychain. Please share the details below with the developer." = "Ihre Lizenz konnte nicht im macOS-Schlüsselbund gespeichert werden. Bitte teilen Sie die unten stehenden Details mit dem Entwickler.";
-"Couldn't submit feedback" = "Feedback konnte nicht gesendet werden";
 "Crash reports policy" = "Richtlinie für Absturzberichte";
 "Create GitHub issue" = "GitHub-Issue erstellen";
 "Cursor follows focus" = "Zeiger folgt dem Fokus";
@@ -257,7 +256,6 @@
 "Send" = "Senden";
 "Send a crash report?" = "Absturzbericht senden?";
 "Send feedback" = "Feedback senden";
-"Sending…" = "Wird gesendet…";
 "Settings imported" = "Einstellungen importiert";
 "Settings…" = "Einstellungen…";
 "Shopping" = "Einkäufe";
@@ -301,7 +299,6 @@
 "That's it" = "Das war's";
 "The application needs to restart to apply the imported settings." = "Die App muss neu gestartet werden, um die importierten Einstellungen zu übernehmen.";
 "The application needs to restart to apply the language change." = "Die App muss neu gestartet werden, um die Sprachänderung zu übernehmen.";
-"The server didn't accept the submission. Check your internet connection and try again — your draft is preserved." = "Der Server hat die Übermittlung nicht angenommen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut — Ihr Entwurf bleibt erhalten.";
 "Theme" = "Erscheinungsbild";
 "This license is already activated elsewhere" = "Diese Lizenz ist bereits an anderer Stelle aktiviert";
 "This license is already activated on the maximum number of machines. Deactivate one to continue." = "Diese Lizenz ist bereits auf der maximalen Anzahl von Computern aktiviert. Deaktivieren Sie einen, um fortzufahren.";
