@@ -401,8 +401,8 @@ final class AppearancePane {
         AppearanceTab.labelTheme,
         AppearanceTab.labelShortcutStyle,
         AppearanceTab.labelPreviewSelectedWindow,
-        ProBadgeView.proLabel,
-    ] + AppearanceStylePreference.allCases.map { $0.localizedString }
+    ] + (Endpoints.sellsPro ? [ProBadgeView.proLabel] : [])
+      + AppearanceStylePreference.allCases.map { $0.localizedString }
       + AppearanceSizePreference.allCases.map { $0.localizedString }
       + AppearanceThemePreference.allCases.map { $0.localizedString }
       + ShortcutStylePreference.allCases.map { $0.localizedString }
@@ -591,7 +591,7 @@ final class ShortcutOverrideSegmented: ShortcutOverrideBinding {
          globalIndex: @escaping () -> Int,
          proGatedIndices: Set<Int>,
          segmentWidth: CGFloat,
-         attachBadge: ((NSSegmentedControl) -> ProBadgeView.SegmentOverlay)?,
+         attachBadge: ((NSSegmentedControl) -> ProBadgeView.SegmentOverlay?)?,
          refreshBadge: ((NSSegmentedControl, ProBadgeView.SegmentOverlay) -> Void)?,
          onChange: (() -> Void)?) {
         self.cases = cases

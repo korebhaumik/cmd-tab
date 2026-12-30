@@ -55,6 +55,44 @@ final class LicenseManagerTests: XCTestCase {
         XCTAssertEqual(celebrations, 0)
     }
 
+    // MARK: - Pro not sold
+
+    private func makeUnsold() -> LicenseManager {
+        LicenseManager(clock: clock, keychain: keychain, api: api, defaults: defaults, sellsPro: false)
+    }
+
+    func testProIsUnlockedWithoutTrialWhenNotSold() {
+        manager = makeUnsold()
+        manager.initialize()
+        XCTAssertEqual(manager.state, .pro)
+        becomeUsable()
+        clock.advance(days: 100)
+        manager.refreshState()
+        XCTAssertEqual(manager.state, .pro)
+        XCTAssertFalse(manager.isProLocked)
+        XCTAssertNil(manager.trialStartDate)
+    }
+
+    func testNotSellingProUnlocksAnExpiredTrialAndRestoresSelections() {
+        defaults.set(clock.now.addingTimeInterval(-365 * 86400).timeIntervalSince1970, forKey: "trialStartDate")
+        manager = makeUnsold()
+        var stateAtUnlock: LicenseState?
+        manager.onBeforeProUnlock = { [unowned self] in stateAtUnlock = manager.state }
+        manager.initialize()
+        XCTAssertEqual(stateAtUnlock, .trialNotStarted)
+        XCTAssertEqual(manager.state, .pro)
+    }
+
+    func testNotSellingProNeverContactsTheLicenseServer() {
+        keychain.setValue("key", account: LicenseManager.keychainKeyAccount)
+        keychain.setValue("inst", account: LicenseManager.keychainInstanceAccount)
+        defaults.set(false, forKey: "lastValidationResult")
+        manager = makeUnsold()
+        manager.initialize()
+        XCTAssertEqual(manager.state, .pro)
+        XCTAssertTrue(api.validateCalls.isEmpty)
+    }
+
     // MARK: - Launch / initialize
 
     private func becomeUsable() {

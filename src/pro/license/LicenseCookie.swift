@@ -6,7 +6,7 @@ func syncLicenseCookie(state: LicenseState) {
     #if DEBUG
     if QaLifecycle.enabled { return }
     #endif
-    guard let host = URL(string: Endpoints.website)?.host else { return }
+    guard Endpoints.sellsPro, let host = URL(string: Endpoints.website)?.host else { return }
     let value: String
     switch state {
     case .pro: value = "pro"

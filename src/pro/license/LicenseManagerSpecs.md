@@ -25,6 +25,7 @@ Its collaborators are injected so the logic is testable without real I/O — the
 
 ### Behavior & edge cases (the load-bearing rules)
 
+- **Pro can be turned off as a product.** With `sellsPro: false` (`Endpoints.sellsPro`, CmdTab's setting) the state is always `.pro`: no trial starts, stored licenses are ignored, and the licensing server is never contacted. The rules below apply when Pro is sold.
 - **Trial length is 14 days, 0-indexed internally.** Day 0 = first usable launch → `.trial(14)`; day 13 → `.trial(1)`; day 14 → `.trialExpired`. Days remain elapsed 24-hour periods, not calendar boundaries.
 - **First usable milestone.** `App.continueAppLaunchAfterPermissionsAreGranted()` calls `onAppBecameUsable` after the switcher panels, keyboard handlers, input observers and preference observers exist, immediately before first-launch onboarding/Settings. Accessibility must still be granted, and Screen Recording must be granted or explicitly waived. The asynchronous window inventory may still be arriving; it does not block switching or this milestone. Merely opening the permission window, granting Accessibility alone, or reading license state cannot start the clock. The first shortcut demonstration and welcome dismissal are not trial-start events.
 - **Pre-trial is explicit.** With neither a saved start nor a license, initialization and refresh return `.trialNotStarted`. It grants no runtime Pro actions and is not an expiry: no preference downgrade, free pass, welcome, discovery, badge or purchase prompt. It has no end date or trial day. Settings can still activate an existing key. An unresolved setup can remain pending across arbitrary time and relaunches.
@@ -82,6 +83,11 @@ Mirrors `LicenseManagerTests.swift` 1:1. Each test uses an isolated `UserDefault
 - **testDeactivateSuccessReturnsToTrialExpiredAfterTrialWindow** — deactivate 100 days in → `.trialExpired`.
 - **testDeactivateFailurePreservesState** — API rejects deactivation → stays `.pro`, keychain intact.
 - **testDeactivateWithoutLicenseErrors** — deactivate with no license → errors, API never called.
+
+### Pro not sold
+- **testProIsUnlockedWithoutTrialWhenNotSold** — `sellsPro: false` → `.pro` through initialize, readiness and refresh 100 days later; no trial start is saved.
+- **testNotSellingProUnlocksAnExpiredTrialAndRestoresSelections** — a long-expired trial becomes `.pro`, and `onBeforeProUnlock` fires first so downgraded selections return.
+- **testNotSellingProNeverContactsTheLicenseServer** — a stored license with a stale or failed validation stays `.pro` with no validate call.
 
 ### F. Async revalidation
 - **testRevalidationWithinIntervalIsSkipped** — `lastValidation` recent → no API validate call.

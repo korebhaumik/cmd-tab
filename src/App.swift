@@ -783,7 +783,7 @@ extension App: NSApplicationDelegate {
     }
 
     private func handleCustomUrl(_ url: URL) {
-        guard url.host == "activate",
+        guard Endpoints.sellsPro, url.host == "activate",
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
               let licenseKey = components.queryItems?.first(where: { $0.name == "license_key" })?.value,
               !licenseKey.isEmpty else {

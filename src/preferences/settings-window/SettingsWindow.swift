@@ -533,11 +533,14 @@ class SettingsWindow: NSWindow {
             // too far in.
             sidebarScrollView.leadingAnchor.constraint(equalTo: parent.leadingAnchor),
             sidebarScrollView.trailingAnchor.constraint(equalTo: parent.trailingAnchor),
-            sidebarScrollView.bottomAnchor.constraint(equalTo: upgradeButton.topAnchor, constant: -10),
+            Endpoints.sellsPro
+                ? sidebarScrollView.bottomAnchor.constraint(equalTo: upgradeButton.topAnchor, constant: -10)
+                : sidebarScrollView.bottomAnchor.constraint(equalTo: quitButton.topAnchor, constant: -20),
         ])
     }
 
     private func setupUpgradeButton(_ parent: NSView) {
+        guard Endpoints.sellsPro else { return }
         upgradeButton.target = self
         upgradeButton.action = #selector(upgradeButtonClicked)
         upgradeButton.translatesAutoresizingMaskIntoConstraints = false
