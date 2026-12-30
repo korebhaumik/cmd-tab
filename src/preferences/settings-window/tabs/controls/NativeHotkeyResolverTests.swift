@@ -5,7 +5,7 @@ import Carbon.HIToolbox.Events
 /// issue #5653 (intermittent native ⌘⇥ override on launch).
 ///
 /// Groups: A repro case (⌘⇥ + ⌘⇧⇥ with hold ⌘ + ⌘⇧) · B single ⌘⇥ pairing ·
-/// C ⌘\` only (nothing to disable) · D default option · E empty.
+/// C ⌘\` only (nothing to disable) · D option trigger · E empty.
 final class NativeHotkeyResolverTests: XCTestCase {
     private func snap(_ mods: Int, _ key: Int) -> ShortcutSnapshot {
         ShortcutSnapshot(modifiers: UInt32(mods), keyCode: UInt32(key))
@@ -63,9 +63,9 @@ final class NativeHotkeyResolverTests: XCTestCase {
         XCTAssertEqual(result.enable, [.commandTab, .commandShiftTab])
     }
 
-    // MARK: - D. Default option config — no native switcher overlap
+    // MARK: - D. Option trigger — no native switcher overlap
 
-    /// CmdTab's default trigger (⌥⇥ / hold ⌥) doesn't overlap any native command-tab hotkey, so
+    /// An ⌥⇥ trigger (hold ⌥) doesn't overlap any native command-tab hotkey, so
     /// every native hotkey stays enabled — CmdTab coexists with the system's native switcher.
     func testOptionTabDoesNotOverrideNativeSwitchers() {
         let result = NativeHotkeyResolver.resolve(

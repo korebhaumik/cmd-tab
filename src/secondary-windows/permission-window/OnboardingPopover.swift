@@ -212,7 +212,7 @@ enum OnboardingPopover {
         return OnboardingLayout.root(stack, width: max(290, reminder.fittingSize.width + 2 * OnboardingLayout.horizontalInset))
     }
 
-    /// "Press [⌥ Option] + [⇥ Tab] any time", the user's own keys as small keycaps between the two
+    /// "Press [⌘ Command] + [⇥ Tab] any time", the user's own keys as small keycaps between the two
     /// halves of the sentence.
     private static func pressAnyTime() -> NSView {
         let template = NSLocalizedString("Press %@ any time", comment: "Onboarding popover, once the shortcut was used; %@ is the keyboard shortcut")
@@ -304,7 +304,7 @@ private enum OnboardingLayout {
     }
 
     /// The user's own glyphs: an unfinished first launch can resume after the shortcut was customized.
-    static var holdGlyphs: String { Preferences.holdShortcut[safe: 0].flatMap { $0 }?.description ?? "⌥" }
+    static var holdGlyphs: String { Preferences.holdShortcut[safe: 0].flatMap { $0 }?.description ?? "⌘" }
     static var nextGlyphs: String { Preferences.nextWindowShortcut[safe: 0].flatMap { $0 }?.description ?? "⇥" }
 
     /// A lone modifier or Tab spelled out, since ⌥ alone means nothing to many new users. English and

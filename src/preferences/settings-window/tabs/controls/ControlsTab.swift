@@ -591,7 +591,7 @@ class ControlsTab {
     }
 
     private static func setAddedShortcutTriggerDefaults(_ index: Int) {
-        Preferences.setShortcut(Preferences.indexToName("holdShortcut", index), keyEquivalent: "⌥", false)
+        Preferences.setShortcut(Preferences.indexToName("holdShortcut", index), keyEquivalent: "⌘", false)
         Preferences.setShortcut(Preferences.indexToName("nextWindowShortcut", index), keyEquivalent: "", false)
         Preferences.set(Preferences.indexToName("appsToShow", index), AppsToShowPreference.all.indexAsString, false)
     }
