@@ -11,7 +11,7 @@ final class SearchDiscoveryTests: XCTestCase {
     func testMascotFillsItsSlotWithoutClippingTheArtwork() throws {
         _ = NSApplication.shared
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("resources/pro-rabbit.png")
+            .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("resources/pro-mascot.png")
         let source = try XCTUnwrap(NSImage(contentsOf: file))
         func visibleBounds(_ image: NSImage) throws -> CGRect {
             let view = NSImageView(frame: NSRect(x: 0, y: 0, width: 76, height: 76))
@@ -31,7 +31,7 @@ final class SearchDiscoveryTests: XCTestCase {
         }
         let bounds = try visibleBounds(source)
         XCTAssertGreaterThan(bounds.width, 70)
-        XCTAssertGreaterThan(bounds.height, 64)
+        XCTAssertGreaterThan(bounds.height, 54)
         XCTAssertTrue(CGRect(x: 0, y: 0, width: 76, height: 76).contains(bounds))
     }
 

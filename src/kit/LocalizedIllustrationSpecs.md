@@ -43,7 +43,7 @@ cached by bundle, resource, locale, appearance, direction and text overrides, bo
 does not repeat string substitution or fitting. Illustrations stay outside switcher input.
 
 All Settings appearance cards, Customize previews, Day 4 cards, Pro feature comparisons,
-and permission scenes use these resources. The rabbit and app/menu icons remain branding;
+and permission scenes use these resources. The mascot and app/menu icons remain branding;
 interactive keycaps, success ticks, speech bubbles and ordinary controls remain native.
 Pro badges are native ProBadgeView overlays, never part of SVG artwork. Comparison headings
 and captions remain SVG text. An optional ID-to-string override supplies evidence-dependent

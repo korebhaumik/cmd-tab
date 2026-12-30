@@ -7,7 +7,7 @@ final class SearchDiscoveryPanel: NSPanel, SwitcherAuxiliarySurface {
     )
     static let dismissLabel = NSLocalizedString("Don't show discovery tips again", comment: "")
     let titleLabel = NSTextField(labelWithString: "")
-    private let rabbit = ProMascotView()
+    private let mascot = ProMascotView()
     private let root = NSView()
     let hintLabel = NSTextField(labelWithString: "")
     let dismissButton = SearchDiscoveryCloseButton()
@@ -27,7 +27,7 @@ final class SearchDiscoveryPanel: NSPanel, SwitcherAuxiliarySurface {
         isReleasedWhenClosed = false
         isOpaque = false
         backgroundColor = .clear
-        // unlike the switcher, the rabbit and its bubble keep their shadow with every appearance
+        // unlike the switcher, the mascot and its bubble keep their shadow with every appearance
         hasShadow = true
         animationBehavior = .none
         collectionBehavior = [.transient, .fullScreenAuxiliary, .ignoresCycle]
@@ -59,7 +59,7 @@ final class SearchDiscoveryPanel: NSPanel, SwitcherAuxiliarySurface {
         view.setAccessibilityElement(true)
         view.setAccessibilityRole(.group)
         root.addSubview(view)
-        root.addSubview(rabbit)
+        root.addSubview(mascot)
         host.addSubview(titleLabel)
         host.addSubview(hintLabel)
         host.addSubview(dismissButton)
@@ -121,7 +121,7 @@ final class SearchDiscoveryPanel: NSPanel, SwitcherAuxiliarySurface {
         (background as? SpeechBubbleView)?.pointsRight = rtl
         background.frame = NSRect(x: rtl ? 0 : 88, y: 0, width: width - 88, height: size.height)
         if host !== background { host.frame = NSRect(origin: .zero, size: background.frame.size) }
-        rabbit.frame = NSRect(x: rtl ? width - 76 : 0, y: (size.height - 76) / 2, width: 76, height: 76)
+        mascot.frame = NSRect(x: rtl ? width - 76 : 0, y: (size.height - 76) / 2, width: 76, height: 76)
         cornerRadius = SpeechBubbleView.cornerRadius
         let content = SpeechBubbleView.contentRect(in: background.bounds, pointsRight: rtl)
         titleLabel.frame = titleLabel.frame(forAlignmentRect: NSRect(x: content.minX + (rtl ? 32 : 0),
@@ -208,7 +208,7 @@ final class SearchDiscoveryCloseButton: NSButton {
 }
 
 final class ProMascotView: NSImageView {
-    private static let artwork = NSImage(named: "pro-rabbit")
+    private static let artwork = NSImage(named: "pro-mascot")
 
     init(withDropShadow: Bool = false) {
         super.init(frame: .zero)
@@ -238,10 +238,10 @@ final class MascotMessageView: NSStackView {
     init(title: String, message: String, emphasizeMessage: Bool = false) {
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
-        let rabbit = ProMascotView(withDropShadow: true)
-        rabbit.translatesAutoresizingMaskIntoConstraints = false
-        rabbit.widthAnchor.constraint(equalToConstant: 76).isActive = true
-        rabbit.heightAnchor.constraint(equalToConstant: 76).isActive = true
+        let mascot = ProMascotView(withDropShadow: true)
+        mascot.translatesAutoresizingMaskIntoConstraints = false
+        mascot.widthAnchor.constraint(equalToConstant: 76).isActive = true
+        mascot.heightAnchor.constraint(equalToConstant: 76).isActive = true
         heading.font = .systemFont(ofSize: emphasizeMessage ? 13 : 18, weight: emphasizeMessage ? .regular : .semibold)
         heading.textColor = emphasizeMessage ? .secondaryLabelColor : .labelColor
         detail.font = .systemFont(ofSize: emphasizeMessage ? 20 : 13, weight: emphasizeMessage ? .bold : .regular)
@@ -257,7 +257,7 @@ final class MascotMessageView: NSStackView {
         balloon.pointsRight = userInterfaceLayoutDirection == .rightToLeft
         balloon.translatesAutoresizingMaskIntoConstraints = false
         balloon.addContent(bubble)
-        addArrangedSubview(rabbit)
+        addArrangedSubview(mascot)
         addArrangedSubview(balloon)
         spacing = 10
     }
