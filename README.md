@@ -20,14 +20,16 @@ A window switcher for macOS that shows every window, not just every app.
 
 | Keys | Action |
 |---|---|
-| <kbd>⌥</kbd> <kbd>⇥</kbd> | Open the switcher and go to the next window |
+| <kbd>⌘</kbd> <kbd>⇥</kbd> | Open the switcher and go to the next window |
 | <kbd>⇧</kbd> | Go to the previous window |
 | <kbd>S</kbd> | Search |
 | <kbd>W</kbd> / <kbd>M</kbd> / <kbd>F</kbd> | Close / minimize / fullscreen the window |
 | <kbd>H</kbd> / <kbd>Q</kbd> | Hide / quit the app |
 | <kbd>⎋</kbd> | Cancel |
 
-Keep holding <kbd>⌥</kbd> while you use the other keys. You can change them all in Settings.
+Keep holding <kbd>⌘</kbd> while you use the other keys. You can change them all in Settings.
+
+CmdTab takes over <kbd>⌘</kbd> <kbd>⇥</kbd> from macOS while it runs, and gives it back when you quit.
 
 ## Set it up on your Mac
 
@@ -59,7 +61,7 @@ open /Applications/CmdTab.app
 - **Accessibility**, to switch windows.
 - **Screen Recording**, to show previews. You can skip this one.
 
-If you use AltTab, quit it first: both apps use <kbd>⌥</kbd> <kbd>⇥</kbd>.
+If you use AltTab, quit it first. It can switch the macOS <kbd>⌘</kbd> <kbd>⇥</kbd> back on.
 
 macOS may ask for the permissions again after each rebuild. [Contributing](docs/contributing.md) explains how to avoid that with a local certificate, and how the code is organized.
 

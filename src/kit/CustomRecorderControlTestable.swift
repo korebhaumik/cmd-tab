@@ -91,7 +91,7 @@ class CustomRecorderControlTestable {
     /// is the hold or the press), but the `holdShortcut` only when the candidate replaces it. A
     /// press edit keeps its hold, and that hold still combines with the local shortcuts (arrows /
     /// vim / statics) — excluding it meant e.g. press=→ with arrow-keys selection enabled was only
-    /// flagged when ANOTHER shortcut shared the same hold modifiers (the default double-⌥ holds
+    /// flagged when ANOTHER shortcut shared the same hold modifiers (the default double-⌘ holds
     /// caught ⌥+→ by luck while ⌃+→ recorded with no conflict dialog).
     static func isRecomputedInNewCombinations(_ candidateId: String, _ existingId: String) -> Bool {
         guard (candidateId.starts(with: "holdShortcut") || candidateId.starts(with: "nextWindowShortcut"))
