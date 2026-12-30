@@ -505,9 +505,6 @@
 		AA2026092800000000000012 /* AnchoredPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2026092800000000000011 /* AnchoredPopover.swift */; };
 		AA2026092800000000000013 /* AnchoredPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2026092800000000000011 /* AnchoredPopover.swift */; };
 		AA2026092800000000000015 /* AnchoredPopoverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2026092800000000000014 /* AnchoredPopoverTests.swift */; };
-		AD0500000000000000000103 /* menubar-3.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000003 /* menubar-3.pdf */; };
-		AD0500000000000000000104 /* menubar-4.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000004 /* menubar-4.pdf */; };
-		AD0500000000000000000105 /* menubar-5.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AD0500000000000000000005 /* menubar-5.pdf */; };
 		C07100000000000000000002 /* ProJourneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C07100000000000000000001 /* ProJourneyView.swift */; };
 		C07100000000000000000004 /* pro-rabbit.png in Resources */ = {isa = PBXBuildFile; fileRef = C07100000000000000000003 /* pro-rabbit.png */; };
 		A01720261017000000000003 /* ProPromptPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01720261017000000000001 /* ProPromptPresentation.swift */; };
@@ -997,9 +994,6 @@
 		AA2026092800000000000004 /* PermissionCheckRetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionCheckRetryTests.swift; sourceTree = "<group>"; };
 		AA2026092800000000000011 /* AnchoredPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnchoredPopover.swift; sourceTree = "<group>"; };
 		AA2026092800000000000014 /* AnchoredPopoverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnchoredPopoverTests.swift; sourceTree = "<group>"; };
-		AD0500000000000000000003 /* menubar-3.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-3.pdf"; sourceTree = "<group>"; };
-		AD0500000000000000000004 /* menubar-4.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-4.pdf"; sourceTree = "<group>"; };
-		AD0500000000000000000005 /* menubar-5.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "menubar-5.pdf"; sourceTree = "<group>"; };
 		C07100000000000000000001 /* ProJourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "src/pro/ui/ProJourneyView.swift"; sourceTree = SOURCE_ROOT; };
 		C07100000000000000000003 /* pro-rabbit.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "resources/pro-rabbit.png"; sourceTree = SOURCE_ROOT; };
 		A01720261017000000000001 /* ProPromptPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPromptPresentation.swift; sourceTree = "<group>"; };
@@ -1335,9 +1329,6 @@
 				02540420CE27E6C973652426 /* menubar-0.pdf */,
 				126D5AA615CEE89F73C22DA7 /* menubar-1.pdf */,
 				BC07818D6FCBEFC756C64296 /* menubar-2.pdf */,
-				AD0500000000000000000003 /* menubar-3.pdf */,
-				AD0500000000000000000004 /* menubar-4.pdf */,
-				AD0500000000000000000005 /* menubar-5.pdf */,
 			);
 			path = menubar;
 			sourceTree = "<group>";
@@ -2213,9 +2204,6 @@
 				C79742CA78D3CC74B6920437 /* menubar-0.pdf in Resources */,
 				64C6A0192E08311D01D96E4E /* menubar-1.pdf in Resources */,
 				7D589F3A0C8DF93BA9E094C5 /* menubar-2.pdf in Resources */,
-				AD0500000000000000000103 /* menubar-3.pdf in Resources */,
-				AD0500000000000000000104 /* menubar-4.pdf in Resources */,
-				AD0500000000000000000105 /* menubar-5.pdf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

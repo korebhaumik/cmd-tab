@@ -199,7 +199,7 @@ class PreferencesMigrations {
     }
 
     /// Before 7.8.0, index 3 hid the icon. The version gate keeps this migration
-    /// from interpreting the current legacy icon at index 3 as hidden.
+    /// from reading a later index 3 (an icon since removed) as hidden.
     static func migrateMenubarIconWithNewShownToggle() {
         if let old = Self.defaults.string(forKey: "menubarIcon") {
             if old == "3" {
