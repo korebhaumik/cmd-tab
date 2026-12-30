@@ -21,10 +21,12 @@ python3 scripts/build_readme_svg.py --downloads 9.4M --stars 16K
 Source artwork was copied from the `alt-tab-website` repository:
 
 - `window-demo.svg`: `frontend/public/hero/flow.en.svg`.
-- `app-icon.webp`: `frontend/public/icon-small.webp`.
 - Copy: `frontend/_data/i18n/en/home.yml`.
 - Button and social-proof artwork: `frontend/_includes/components/download-button.html`,
   `download-stats.html`, and `star-cluster.html`.
+
+`app-icon.webp` is CmdTab's own icon, exported at 96 px from
+`resources/icons/app/app.svg` without the outer margin.
 
 The SVG is displayed as an image, so the animation must use native SVG animation,
 with no scripts or external resources. Keep the demo inline in the generated
