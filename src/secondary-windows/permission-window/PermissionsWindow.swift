@@ -106,9 +106,9 @@ class PermissionsWindow: NSWindow {
         text.isSelectable = false
         let artwork: NSView
         if #available(macOS 27.3, *) {
-            let rabbit = ProMascotView(withDropShadow: true)
-            rabbit.fit(iconSize.width, iconSize.height)
-            artwork = rabbit
+            let mascot = ProMascotView(withDropShadow: true)
+            mascot.fit(iconSize.width, iconSize.height)
+            artwork = mascot
         } else {
             let icon = LightImageView()
             icon.translatesAutoresizingMaskIntoConstraints = false

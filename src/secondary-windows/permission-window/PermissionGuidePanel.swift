@@ -280,7 +280,7 @@ private class GuideHoverView: NSView {
 
 private final class PermissionGuideContent: GuideHoverView {
     let closeButton = NSButton()
-    private let rabbit = ProMascotView()
+    private let mascot = ProMascotView()
     private let example = PermissionReviewExample()
     private let instruction = NSTextView()
     private var samples = [(index: Int, view: NSView, outline: CALayer)]()
@@ -306,9 +306,9 @@ private final class PermissionGuideContent: GuideHoverView {
         shadow.shadowBlurRadius = 2
         shadow.shadowOffset = CGSize(width: 0, height: -1)
         shadow.shadowColor = NSColor.black.withAlphaComponent(0.32)
-        rabbit.wantsLayer = true
-        rabbit.shadow = shadow
-        rabbit.setAccessibilityElement(false)
+        mascot.wantsLayer = true
+        mascot.shadow = shadow
+        mascot.setAccessibilityElement(false)
         instruction.drawsBackground = false
         instruction.isEditable = false
         instruction.isSelectable = false
@@ -323,7 +323,7 @@ private final class PermissionGuideContent: GuideHoverView {
         closeButton.contentTintColor = .secondaryLabelColor
         closeButton.refusesFirstResponder = true
         closeButton.isHidden = true
-        addSubviews([rabbit, instruction, example, closeButton])
+        addSubviews([mascot, instruction, example, closeButton])
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -430,11 +430,11 @@ private final class PermissionGuideContent: GuideHoverView {
         let width = max(1, bounds.width - textInset - horizontalInset)
         let height = textHeight(at: width)
         let rowMid = bounds.maxY - verticalInset - max(34, height) / 2
-        rabbit.frame = rect(x: horizontalInset, y: rowMid - 17, width: 34, height: 34)
+        mascot.frame = rect(x: horizontalInset, y: rowMid - 17, width: 34, height: 34)
         instruction.frame = rect(x: textInset, y: floor(rowMid - height / 2), width: width, height: height)
         if review, let manager = instruction.layoutManager, manager.numberOfGlyphs > 0 {
             let first = convert(manager.lineFragmentRect(forGlyphAt: 0, effectiveRange: nil), from: instruction)
-            rabbit.frame = rect(x: horizontalInset, y: first.midY - 15, width: 30, height: 30)
+            mascot.frame = rect(x: horizontalInset, y: first.midY - 15, width: 30, height: 30)
         }
         for (index, sample, _) in samples {
             guard let manager = instruction.layoutManager, let container = instruction.textContainer else { continue }
