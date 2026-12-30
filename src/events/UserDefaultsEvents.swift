@@ -6,7 +6,8 @@ class UserDefaultsEvents: NSObject {
     private static var isObserving = false
 
     static func observe() {
-        guard !isObserving else { return }
+        // with no updater, the policy would read as manual and overwrite the user's stored choice
+        guard App.updaterController != nil, !isObserving else { return }
         isObserving = true
         UserDefaults.standard.addObserver(policyObserver, forKeyPath: "SUAutomaticallyUpdate", options: [.initial, .new], context: nil)
         UserDefaults.standard.addObserver(policyObserver, forKeyPath: "SUEnableAutomaticChecks", options: [.initial, .new], context: nil)
