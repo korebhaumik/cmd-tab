@@ -42,7 +42,7 @@ extension ProPromptWindow {
         let width: CGFloat = 544
         let introduction = ProJourneyView.makeIntroduction(width: width)
         if finalReminder && LicenseManager.shared.state == .trialExpired {
-            introduction.update(title: NSLocalizedString("You reached for AltTab Pro this week", comment: ""),
+            introduction.update(title: NSLocalizedString("You reached for CmdTab Pro this week", comment: ""),
                 message: NSLocalizedString("It's still here whenever you need it", comment: ""))
         }
         let journey = ProJourneyView(width: width, preferred: preferred, evidence: evidence)

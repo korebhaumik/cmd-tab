@@ -5,7 +5,7 @@ import Cocoa
 /// later from "Check permissions…" with nothing left to resolve, grant becomes close.
 ///
 /// There is deliberately no close box. The old window had one, and clicking it terminated the
-/// app silently — users took it for "I'll deal with this later" and then wondered why AltTab was
+/// app silently — users took it for "I'll deal with this later" and then wondered why CmdTab was
 /// gone. Losing the titlebar means losing the drag handle too, hence `isMovableByWindowBackground`.
 class PermissionsWindow: NSWindow {
     static let contentWidth = CGFloat(482)
@@ -65,7 +65,7 @@ class PermissionsWindow: NSWindow {
     }
 
     private func setupWindow() {
-        applySecondaryWindowChrome(NSLocalizedString("AltTab requires some permissions", comment: "Permissions window title"))
+        applySecondaryWindowChrome(NSLocalizedString("CmdTab requires some permissions", comment: "Permissions window title"))
         isMovableByWindowBackground = true
         [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton].forEach {
             standardWindowButton($0)?.isHidden = true
@@ -126,9 +126,9 @@ class PermissionsWindow: NSWindow {
     private func makeAccessibilityView() -> NSView {
         let explanation: String
         if #available(macOS 27.3, *) {
-            explanation = NSLocalizedString("AltTab needs access to all apps to switch between their windows.", comment: "Permission guide")
+            explanation = NSLocalizedString("CmdTab needs access to all apps to switch between their windows.", comment: "Permission guide")
         } else {
-            explanation = NSLocalizedString("AltTab requires this permission to focus windows for you.", comment: "Permissions window")
+            explanation = NSLocalizedString("CmdTab requires this permission to focus windows for you.", comment: "Permissions window")
         }
         accessibilityView = PermissionView(
             1,
@@ -140,7 +140,7 @@ class PermissionsWindow: NSWindow {
 
     /// macOS 27 renamed the Accessibility list "Device Control and Data Access". The card keeps its first half: Grant
     /// lands the user on the list, so it only has to be recognizable there, and "Data Access" would promise more than
-    /// AltTab uses. The translations are the first half of Apple's own, from the Privacy & Security pane.
+    /// CmdTab uses. The translations are the first half of Apple's own, from the Privacy & Security pane.
     private static func accessibilityPermissionName() -> String {
         if #available(macOS 27.3, *) { return PermissionGuide.permissionName }
         if #available(macOS 27.0, *) {
@@ -153,14 +153,14 @@ class PermissionsWindow: NSWindow {
         screenRecordingView = PermissionView(
             2,
             NSLocalizedString("Screen Recording", comment: ""),
-            NSLocalizedString("AltTab requires this permission to show you pictures of each window.", comment: "Permissions window"),
+            NSLocalizedString("CmdTab requires this permission to show you pictures of each window.", comment: "Permissions window"),
             .screenRecording,
             onGrantAfterSkip: { Self.grantScreenRecording() })
         return screenRecordingView
     }
 
     private func makeBottomBar() -> NSView {
-        let quit = Button(String(format: NSLocalizedString("Quit %@", comment: "%@ is AltTab"), App.name)) { _ in
+        let quit = Button(String(format: NSLocalizedString("Quit %@", comment: "%@ is CmdTab"), App.name)) { _ in
             App.shared.terminate(nil)
         }
         quit.attributedTitle = NSAttributedString(string: quit.title, attributes: [
@@ -247,7 +247,7 @@ class PermissionsWindow: NSWindow {
 
 extension PermissionsWindow: NSWindowDelegate {
     /// Reachable via Cmd-W and the Window menu even without a close button. Before the permissions
-    /// pass, closing is the same decision as `Quit AltTab` — say so rather than quitting silently.
+    /// pass, closing is the same decision as `Quit CmdTab` — say so rather than quitting silently.
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         guard !SystemPermissions.preStartupPermissionsPassed else { return true }
         Logger.debug { "accessibility:\(AccessibilityPermission.status), screenRecording:\(ScreenRecordingPermission.status)" }

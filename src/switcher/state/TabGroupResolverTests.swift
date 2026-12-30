@@ -669,7 +669,7 @@ final class TabGroupResolverTests: XCTestCase {
     }
 
     func testSpacelessTabIsNotFiledUnderASameFrameWindowOnAnotherSpace() {
-        // #6146, AltTab launched over two tabbed windows sharing one frame, one per Space (window rig in a VM).
+        // #6146, CmdTab launched over two tabbed windows sharing one frame, one per Space (window rig in a VM).
         // Tab 95 had been looked for on 96's behalf, yet geometry handed it to 89, the Space 1 window: nothing
         // in a frame or a Space says whose a Space-less tab is when two windows share both.
         let size = CGSize(width: 900, height: 600), pos = CGPoint(x: 60, y: 172)

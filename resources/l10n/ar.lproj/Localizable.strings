@@ -8,7 +8,7 @@
 "4-finger Vertical Swipe" = "تمرير عمودي بأربعة أصابع";
 "A debug profile (versions, settings, hardware) is attached to help diagnose the issue." = "تم إرفاق ملف تصحيح (الإصدارات، الإعدادات، العتاد) للمساعدة في تشخيص المشكلة.";
 "A little time." = "لحظة فقط.";
-"A new version of AltTab is available" = "يتوفر إصدار جديد من AltTab";
+"A new version of CmdTab is available" = "يتوفر إصدار جديد من CmdTab";
 "About %@" = "حول %@";
 "Accessibility" = "إمكانية الوصول";
 "Activate" = "تفعيل";
@@ -31,18 +31,18 @@
 "All Windows" = "كل النوافذ";
 "Allowed" = "مسموح";
 "Alphabetical Order" = "ترتيب أبجدي";
-"AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "تعطّل AltTab في آخر مرة استخدمته فيها. إرسال تقرير الأعطال سيساعد في إصلاح المشكلة";
-"AltTab doesn’t support app-specific access. Click %@" = "لا يدعم AltTab تقييد الوصول بتطبيقات معيّنة\nانقر على %@";
-"AltTab is ready" = "AltTab جاهز";
-"AltTab is running without Screen Recording permissions. %@ won’t show." = "يعمل AltTab بدون أذونات تسجيل الشاشة. لن تظهر %@.";
-"AltTab needs access to all apps to switch between their windows." = "يحتاج AltTab إلى الوصول إلى جميع التطبيقات للتبديل بين نوافذها.";
-"AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "ملف إعدادات AltTab هو رابط رمزي. لا يدعم macOS الروابط الرمزية للإعدادات. الرجاء استخدام ملف صالح بدلاً من رابط رمزي هنا:";
-"AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "ملف إعدادات AltTab غير قابل للكتابة بواسطة حسابك. الرجاء تصحيح المالك والأذونات لهذا الملف هنا:";
-"AltTab Pro" = "AltTab Pro";
-"AltTab requires some permissions" = "يحتاج AltTab إلى بعض الأذونات";
-"AltTab requires this permission to focus windows for you." = "يحتاج AltTab إلى هذا الإذن لإحضار النوافذ إلى المقدمة.";
-"AltTab requires this permission to show you pictures of each window." = "يحتاج AltTab إلى هذا الإذن ليعرض لك صورة لكل نافذة.";
-"AltTab will show if the window is currently minimized or fullscreen with a status icon." = "سيُظهر AltTab ما إذا كانت النافذة مصغّرة أو بملء الشاشة حاليًا برمز حالة.";
+"CmdTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "تعطّل CmdTab في آخر مرة استخدمته فيها. إرسال تقرير الأعطال سيساعد في إصلاح المشكلة";
+"CmdTab doesn’t support app-specific access. Click %@" = "لا يدعم CmdTab تقييد الوصول بتطبيقات معيّنة\nانقر على %@";
+"CmdTab is ready" = "CmdTab جاهز";
+"CmdTab is running without Screen Recording permissions. %@ won’t show." = "يعمل CmdTab بدون أذونات تسجيل الشاشة. لن تظهر %@.";
+"CmdTab needs access to all apps to switch between their windows." = "يحتاج CmdTab إلى الوصول إلى جميع التطبيقات للتبديل بين نوافذها.";
+"CmdTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "ملف إعدادات CmdTab هو رابط رمزي. لا يدعم macOS الروابط الرمزية للإعدادات. الرجاء استخدام ملف صالح بدلاً من رابط رمزي هنا:";
+"CmdTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "ملف إعدادات CmdTab غير قابل للكتابة بواسطة حسابك. الرجاء تصحيح المالك والأذونات لهذا الملف هنا:";
+"CmdTab Pro" = "CmdTab Pro";
+"CmdTab requires some permissions" = "يحتاج CmdTab إلى بعض الأذونات";
+"CmdTab requires this permission to focus windows for you." = "يحتاج CmdTab إلى هذا الإذن لإحضار النوافذ إلى المقدمة.";
+"CmdTab requires this permission to show you pictures of each window." = "يحتاج CmdTab إلى هذا الإذن ليعرض لك صورة لكل نافذة.";
+"CmdTab will show if the window is currently minimized or fullscreen with a status icon." = "سيُظهر CmdTab ما إذا كانت النافذة مصغّرة أو بملء الشاشة حاليًا برمز حالة.";
 "Always" = "دائمًا";
 "Always send crash reports" = "إرسال تقارير الأعطال دائمًا";
 "and press" = "ثم اضغط";
@@ -134,7 +134,7 @@
 "Fullscreen/Defullscreen window" = "ملء الشاشة/إلغاء ملء الشاشة للنافذة";
 "General" = "عام";
 "Gesture" = "الإيماءة";
-"Get more from AltTab with Pro" = "احصل على المزيد من AltTab مع Pro";
+"Get more from CmdTab with Pro" = "احصل على المزيد من CmdTab مع Pro";
 "Get Pro" = "الحصول على Pro";
 "Get Pro for this version" = "احصل على Pro لهذا الإصدار";
 "Get Pro to keep these features" = "احصل على Pro للاحتفاظ بهذه الميزات";
@@ -144,7 +144,7 @@
 "Grant permission" = "منح الإذن";
 "Group apps" = "تجميع التطبيقات";
 "Group tabs" = "تجميع علامات التبويب";
-"Help improve AltTab" = "ساعد في تحسين AltTab";
+"Help improve CmdTab" = "ساعد في تحسين CmdTab";
 "Hide" = "إخفاء";
 "Hide colored circles on mouse hover" = "إخفاء الدوائر الملوّنة عند تمرير الفأرة";
 "Hide Space number labels" = "إخفاء تسميات أرقام المساحات";
@@ -171,12 +171,12 @@
 "Large" = "كبير";
 "Later" = "لاحقًا";
 "License doesn't cover this version" = "الترخيص لا يغطي هذا الإصدار";
-"License will remain valid and usable to activate AltTab on any machine" = "سيظل الترخيص ساري المفعول وقابلاً للاستخدام لتفعيل AltTab على أي جهاز";
+"License will remain valid and usable to activate CmdTab on any machine" = "سيظل الترخيص ساري المفعول وقابلاً للاستخدام لتفعيل CmdTab على أي جهاز";
 "Light" = "فاتح";
 "Lost your license key?" = "هل فقدت مفتاح الترخيص؟";
 "Lunch" = "غداء";
 "Machine %@" = "الجهاز %@";
-"macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. AltTab cannot use them.\n\nYour change would assign one of these to: %@." = "يحجز macOS ⌘⌥⎋ و⌘⌥⇧⎋ و⌘⌥⇧⌃⎋ لإنهاء بالقوة ولا يمكن إلغاء ربطها. لا يمكن لـ AltTab استخدامها.\n\nسيؤدي تغييرك إلى تعيين أحدها إلى: %@.";
+"macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. CmdTab cannot use them.\n\nYour change would assign one of these to: %@." = "يحجز macOS ⌘⌥⎋ و⌘⌥⇧⎋ و⌘⌥⇧⌃⎋ لإنهاء بالقوة ولا يمكن إلغاء ربطها. لا يمكن لـ CmdTab استخدامها.\n\nسيؤدي تغييرك إلى تعيين أحدها إلى: %@.";
 "Manage activations, view receipts, etc" = "إدارة عمليات التفعيل، عرض الإيصالات، إلخ";
 "Maybe later" = "ربما لاحقًا";
 "Medium" = "متوسط";
@@ -209,7 +209,7 @@
 "Paste your license key:" = "الصق مفتاح الترخيص الخاص بك:";
 "Photos" = "صور";
 "Pick a machine to deactivate so you can activate here." = "اختر جهازًا لإلغاء تفعيله حتى تتمكن من التفعيل هنا.";
-"Please drag AltTab into the Applications folder manually." = "يرجى سحب AltTab إلى مجلد التطبيقات يدويًا.";
+"Please drag CmdTab into the Applications folder manually." = "يرجى سحب CmdTab إلى مجلد التطبيقات يدويًا.";
 "Please fill in the form" = "يرجى ملء النموذج";
 "press" = "اضغط";
 "Press %@" = "اضغط على %@";
@@ -242,7 +242,7 @@
 "Screen including menu bar" = "الشاشة التي تتضمن شريط القائمة";
 "Screen including mouse" = "الشاشة التي تتضمن الفأرة";
 "Screen Recording" = "تسجيل الشاشة";
-"Screen showing AltTab" = "الشاشة التي تعرض AltTab";
+"Screen showing CmdTab" = "الشاشة التي تعرض CmdTab";
 "Search" = "البحث";
 "Search — find a window by typing" = "البحث — العثور على نافذة بالكتابة";
 "Searches started during your trial: %@" = "عمليات البحث التي بدأت خلال الفترة التجريبية: %@";
@@ -345,7 +345,7 @@
 "Welcome to %@" = "مرحبًا بك في %@";
 "What did you expect? What happened? Steps to reproduce…" = "ماذا توقعت؟ ماذا حدث؟ خطوات إعادة الإنتاج…";
 "What happened, and what did you expect?" = "ماذا حدث، وماذا كنت تتوقع؟";
-"What would make AltTab more useful for you?" = "ما الذي قد يجعل AltTab أكثر فائدة لك؟";
+"What would make CmdTab more useful for you?" = "ما الذي قد يجعل CmdTab أكثر فائدة لك؟";
 "When disabled, avoids the macOS purple screen-recording indicator, and avoids flickers when playing DRM video. Thumbnails will be less up-to-date." = "عند التعطيل، يتجنب مؤشر تسجيل الشاشة الأرجواني في macOS، ويتجنب الومضات عند تشغيل فيديو DRM. ستكون المصغّرات أقل حداثة.";
 "When fullscreen" = "عند ملء الشاشة";
 "When no open window" = "عند عدم وجود نافذة مفتوحة";
@@ -365,22 +365,22 @@
 "You can change it anytime in Settings" = "يمكنك تغييره في أي وقت من الإعدادات";
 "You can’t undo this action." = "لا يمكنك التراجع عن هذا الإجراء.";
 "You may need to disable some conflicting system gestures" = "قد تحتاج إلى تعطيل بعض إيماءات النظام المتعارضة";
-"You reached for AltTab Pro this week" = "لجأت إلى AltTab Pro هذا الأسبوع";
+"You reached for CmdTab Pro this week" = "لجأت إلى CmdTab Pro هذا الأسبوع";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "أنت تستخدم الإصدار v%1$@. الإصدار v%2$@ متاح. ربما تم إصلاح الخلل الذي تراه بالفعل — يرجى التحديث أولاً والتحقق قبل الإبلاغ.";
-"Your AltTab Pro trial has ended" = "انتهت الفترة التجريبية لـ AltTab Pro";
+"Your CmdTab Pro trial has ended" = "انتهت الفترة التجريبية لـ CmdTab Pro";
 "Your feedback will be submitted as a public GitHub issue." = "سيتم إرسال ملاحظاتك كمشكلة عامة على GitHub.";
-"Your Pro trial starts when AltTab is ready" = "تبدأ تجربتك لـ Pro عندما يصبح AltTab جاهزًا";
-"Your settings reset every time AltTab restarts." = "تتم إعادة تعيين إعداداتك في كل مرة يُعاد فيها تشغيل AltTab.";
+"Your Pro trial starts when CmdTab is ready" = "تبدأ تجربتك لـ Pro عندما يصبح CmdTab جاهزًا";
+"Your settings reset every time CmdTab restarts." = "تتم إعادة تعيين إعداداتك في كل مرة يُعاد فيها تشغيل CmdTab.";
 
 /* Startup recovery */
-"AltTab couldn’t start." = "تعذّر بدء AltTab.";
+"CmdTab couldn’t start." = "تعذّر بدء CmdTab.";
 
 /* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "تعذّر على AltTab الوصول إلى لوحة المفاتيح أو الماوس. يمكنك المحاولة مرة أخرى أو إنهاء AltTab.";
+"CmdTab couldn’t access the keyboard or mouse. You can try again or quit CmdTab." = "تعذّر على CmdTab الوصول إلى لوحة المفاتيح أو الماوس. يمكنك المحاولة مرة أخرى أو إنهاء CmdTab.";
 
 /* Startup recovery */
 "Try again" = "المحاولة مرة أخرى";
-"AltTab Pro is still here" = "AltTab Pro لا يزال متاحًا";
+"CmdTab Pro is still here" = "CmdTab Pro لا يزال متاحًا";
 "Not now" = "ليس الآن";
 "Search, extra shortcuts and App Icons are a one-time purchase away." = "البحث والاختصارات الإضافية وأيقونات التطبيقات متاحة بشراء لمرة واحدة.";
-"You've used AltTab %@ times over the last %d months." = "استخدمت AltTab %@ مرة خلال الأشهر الـ %d الماضية.";
+"You've used CmdTab %@ times over the last %d months." = "استخدمت CmdTab %@ مرة خلال الأشهر الـ %d الماضية.";

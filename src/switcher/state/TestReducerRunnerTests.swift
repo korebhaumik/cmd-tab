@@ -174,7 +174,7 @@ final class TestReducerRunnerTests: XCTestCase {
         XCTAssertFalse(harness.state.isPhantom(harness.state.window(5)!))
     }
 
-    /// A new tab opened while AltTab's launch scan is in flight: the scan saw the outgoing tab on screen, and
+    /// A new tab opened while CmdTab's launch scan is in flight: the scan saw the outgoing tab on screen, and
     /// its Space removal arrived before discovery. The per-window order-out subscription may not yet exist.
     /// The stale snapshot must not keep the outgoing tab separate from its group.
     func testATabBackgroundedBeforeItsDiscoveryLandsJoinsTheGroup() {
@@ -297,7 +297,7 @@ final class TestReducerRunnerTests: XCTestCase {
 
     /// rec27 (2026-07-18, `tabdiag_rec27_fullscreen_burst_flicker.log` @ 19:36:51): bursting ⌘T inside a
     /// FULLSCREEN Finder window made its tile disappear for ~2.5s. The burst's new tabs churn as UNTRACKED
-    /// wids joining and leaving the fullscreen Space, so when the tracked active's own 1326 lands, AltTab
+    /// wids joining and leaving the fullscreen Space, so when the tracked active's own 1326 lands, CmdTab
     /// holds it visible — correctly — and then released the hold ~200ms later because a SECOND fullscreen
     /// Finder window, sitting on another Space at the identical 1440×900@0,0 frame, passed as its
     /// "replacement". Nothing could be drawn for the window, so it went phantom and the tile vanished until
@@ -784,7 +784,7 @@ final class TestReducerRunnerTests: XCTestCase {
 
     /// #5785, the stuck switcher: two alt-tabs in a row into the SAME app, 219ms apart (log2). The first is a
     /// cross-app activation, the second a switch inside the app that is already frontmost — which produces no
-    /// activation at all, so the app's answer (its AX focus notification, or the read AltTab makes after its
+    /// activation at all, so the app's answer (its AX focus notification, or the read CmdTab makes after its
     /// own focus) is the only thing that says the user moved. Since re-focusing an already-focused window
     /// emits nothing either, a second switch that goes unheard is never corrected, and every later alt-tab
     /// lands on the window the user is already in.
@@ -797,11 +797,11 @@ final class TestReducerRunnerTests: XCTestCase {
             localizedName: "WeChat", isHidden: false), isActive: true)
         let harness = TestReducerRunner(initial: s)
         harness.run([
-            // alt-tab 1: AltTab focuses Chrome's window A; the activation arrives, then Chrome names A
+            // alt-tab 1: CmdTab focuses Chrome's window A; the activation arrives, then Chrome names A
             .setFrontmost(pid: 500),
             .input(.appActivated(pid: 500, now: 10.0)),
             .input(.attentionCommitted(wid: 100, observed: 100, at: 10.0)),
-            // alt-tab 2, a beat later: AltTab focuses window B inside the app that is already frontmost, and
+            // alt-tab 2, a beat later: CmdTab focuses window B inside the app that is already frontmost, and
             // Chrome names B. No activation follows, and the 808 it produces is not attention.
             .input(.attentionCommitted(wid: 101, observed: 101, at: 10.219)),
         ])
@@ -1210,7 +1210,7 @@ final class TestReducerRunnerTests: XCTestCase {
         harness.state.windows.sorted { $0.lastFocusOrder < $1.lastFocusOrder }.compactMap { $0.wid }
     }
 
-    /// With no focus history at all, screen stacking IS the order: AltTab launched into a desktop it did not
+    /// With no focus history at all, screen stacking IS the order: CmdTab launched into a desktop it did not
     /// watch being built, and top-most first is the best guess available on that first summon.
     func testZOrderSeedsWindowsWithNoFocusHistory() {
         let harness = TestReducerRunner(initial: state(windows: [

@@ -10,7 +10,7 @@ class CliEvents {
             self.messagePort = messagePort
             CFRunLoopAddSource(BackgroundWork.cliEventsThread.runLoop, source, .commonModes)
         } else {
-            Logger.error { "Can't listen on message port. Is another AltTab already running?" }
+            Logger.error { "Can't listen on message port. Is another CmdTab already running?" }
         }
     }
 
@@ -182,9 +182,9 @@ class CliServer {
         // — and what they look like when main comes back is the thing under test.
         //
         // The machine does this on its own, rarely: on 2026-09-15 a 450ms gap under load made two alt-tab
-        // pairs arrive back to back and AltTab committed the wrong window. Waiting for that to happen again
+        // pairs arrive back to back and CmdTab committed the wrong window. Waiting for that to happen again
         // is not a test, so the gap is posed here instead. Nothing else can pose it: every other path into
-        // main is work AltTab would also have to do, which changes what the events land on.
+        // main is work CmdTab would also have to do, which changes what the events land on.
         if rawValue.hasPrefix("--qa-stall-main=") {
             let ms = Int(rawValue.dropFirst("--qa-stall-main=".count)) ?? 0
             Logger.info { "QA: stalling main for \(ms)ms" }
@@ -213,7 +213,7 @@ class CliServer {
             return noOutput
         }
         // The counterpart to `--show=`, for automated runs. `--show=` opens the switcher WITHOUT making
-        // AltTab the active app (no modifier is held, nothing activates us), and in that state Esc can
+        // CmdTab the active app (no modifier is held, nothing activates us), and in that state Esc can
         // only arrive through the global cghid tap — the local monitor never sees it, because local
         // monitors only get events aimed at their own app. So a synthetic Esc is not a reliable way for
         // the harness to close what `--show=` opened, and when it failed the whole suite cascaded: the
@@ -509,7 +509,7 @@ class CliServer {
         var index: Int
     }
 
-    /// The screen⇄Space map the `screensToShow: showing AltTab` filter is judged against
+    /// The screen⇄Space map the `screensToShow: showing CmdTab` filter is judged against
     /// (`Spaces.screenSpacesMap`), plus which screen that filter currently prefers. A window whose
     /// `spaceIds` name no Space of the preferred screen is hidden by that filter, and the two halves
     /// of that verdict were previously invisible here (#6021).
@@ -633,11 +633,11 @@ class CliClient {
             var returnData: Unmanaged<CFData>?
             let status = CFMessagePortSendRequest(serverPortClient, 0, data as CFData, 2, 2, CFRunLoopMode.defaultMode.rawValue, &returnData)
             guard let responseData = returnData?.takeRetainedValue() as Data?, !responseData.isEmpty else {
-                fail("AltTab did not answer \(command) (CFMessagePortSendRequest status \(status), "
+                fail("CmdTab did not answer \(command) (CFMessagePortSendRequest status \(status), "
                     + "\(returnData == nil ? "no reply" : "empty reply"))")
             }
             guard let response = String(data: responseData, encoding: .utf8) else {
-                fail("AltTab's answer to \(command) is \(responseData.count) bytes that are not text")
+                fail("CmdTab's answer to \(command) is \(responseData.count) bytes that are not text")
             }
             guard response != "\"\(CliServer.error)\"" else {
                 fail("Couldn't execute command. Is it correct?")
@@ -647,7 +647,7 @@ class CliClient {
             }
             exit(0)
         } catch {
-            fail("AltTab.app needs to be running for CLI commands to work")
+            fail("CmdTab.app needs to be running for CLI commands to work")
         }
     }
 

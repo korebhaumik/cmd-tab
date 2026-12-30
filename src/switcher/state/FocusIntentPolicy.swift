@@ -18,7 +18,7 @@ struct FocusOutcomePolicy {
         let alpha: Double
     }
 
-    /// Re-read at the execution boundary: a native click or Cmd-Tab does not create an AltTab generation.
+    /// Re-read at the execution boundary: a native click or Cmd-Tab does not create a CmdTab generation.
     /// Unknown focus and work delayed more than a second are not grounds for moving another window.
     static func mayRaise(_ targetWid: CGWindowID, _ targetPid: pid_t, frontPid: pid_t?, focusedWid: CGWindowID?,
                          current: Bool, now: TimeInterval, deadline: TimeInterval) -> Bool {
@@ -58,7 +58,7 @@ struct FocusIntentPolicy {
 
     /// The process-wide AX messaging timeout (`AXUIElement.globalMessagingTimeoutInSeconds`), which is the
     /// longest a stale operation can plausibly have been blocked. Past it, the front the user is looking at is
-    /// more likely one they chose than one AltTab owes them.
+    /// more likely one they chose than one CmdTab owes them.
     static let repairHorizon: TimeInterval = 1
 
     struct Intent: Equatable {
@@ -71,7 +71,7 @@ struct FocusIntentPolicy {
 
     private var nextGeneration = UInt64(1)
     private(set) var current: Intent?
-    /// **The switch AltTab has asked for and not yet heard about.** Once an operation has run, it reads the
+    /// **The switch CmdTab has asked for and not yet heard about.** Once an operation has run, it reads the
     /// app's focused window back (`readFocusedWindowAfterFocusing`); until that answer lands, what the app
     /// would say about its focused window is about the window the user is LEAVING. Its one reader does not
     /// write the order from the request either: attention refuses to reuse that previous answer on the
@@ -150,7 +150,7 @@ struct FocusIntentPolicy {
         do { return try read() } catch AxError.appUnresponsive { throw AxError.appUnresponsive } catch { return nil }
     }
 
-    /// A focus that this policy cannot re-assert took over: `Window.focus()` also lands on AltTab's own
+    /// A focus that this policy cannot re-assert took over: `Window.focus()` also lands on CmdTab's own
     /// window and on a windowless app, and neither is a wid this can front. Pending operations still have to
     /// stop, so they are superseded with nothing to repair to.
     mutating func supersede() {
@@ -231,7 +231,7 @@ class FocusIntents {
         withPolicy { $0.answeredTooEarly(pid: pid, wid: wid, attempt: attempt, now: ProcessInfo.processInfo.systemUptime) }
     }
 
-    /// Is AltTab still waiting to hear where its own switch into this app landed? See
+    /// Is CmdTab still waiting to hear where its own switch into this app landed? See
     /// `FocusIntentPolicy.awaited`.
     func isAwaitingAnswer(from pid: pid_t) -> Bool {
         awaitedGeneration(from: pid, window: nil) != nil
@@ -289,7 +289,7 @@ class FocusIntents {
     private var refusalArmedForQa = false
 
     /// **Fault injection (`--qa-refuse-next-focus`): the next focus operation makes none of its OS calls**, as
-    /// if macOS had refused the switch. That is the state #6055 is about, a switch AltTab asked for and the OS
+    /// if macOS had refused the switch. That is the state #6055 is about, a switch CmdTab asked for and the OS
     /// never carried out, and no app can be made to refuse one on demand.
     func refuseNextForQa() {
         lock.lock()

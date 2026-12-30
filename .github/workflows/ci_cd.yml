@@ -6,7 +6,7 @@ env:
   BUILD_DIR: ${{ github.workspace }}
   XCODE_BUILD_PATH: DerivedData/Build/Products/Release
   VERSION_FILE: VERSION.txt
-  APP_NAME: AltTab
+  APP_NAME: CmdTab
 jobs:
   build:
     runs-on: xcode-27 # all options: https://github.com/actions/runner-images/tree/main

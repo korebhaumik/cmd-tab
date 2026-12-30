@@ -33,7 +33,7 @@ class AxObserverRegistry {
 
     #if DEBUG
     /// **Pids whose `elementDestroyed` deliveries are dropped on arrival**, so the app looks to the rest of
-    /// AltTab exactly like one whose accessibility implementation accepted the subscription and never posts:
+    /// CmdTab exactly like one whose accessibility implementation accepted the subscription and never posts:
     /// the capability never turns on, and every close falls back to the WindowServer's order-out probe.
     ///
     /// It exists because that app is not otherwise reproducible. AppKit posts a window's destroy from the
@@ -63,7 +63,7 @@ class AxObserverRegistry {
     #endif
 
     /// **The join `AXUIElementDestroyed` needs.** Its element is dead by callback time, so it cannot be asked
-    /// its wid — but `CFEqual` recognises it against the element AltTab cached for the window when it was
+    /// its wid — but `CFEqual` recognises it against the element CmdTab cached for the window when it was
     /// discovered, locally, in ~30ns and with no IPC. Mirrored off `Window.axUiElement`, which is main-owned,
     /// because the callback arrives on the AX thread.
     ///
@@ -545,7 +545,7 @@ class AxObserverRegistry {
     /// trips per press. Here it is one window, on a real user action, and `AXCallScheduler`'s per-key dedup
     /// collapses a burst.
     /// Gating on "this app has shown tabs before" was tried and is worse than useless: an app whose windows
-    /// happened to have no tabs when AltTab started has the gate closed, so the tabs it opens later are never
+    /// happened to have no tabs when CmdTab started has the gate closed, so the tabs it opens later are never
     /// read on the notification at all.
     private static func readTabGroup(_ element: AXUIElement, pid: pid_t) -> TabGroupObservation {
         element.tabGroupObservation(pid: pid)

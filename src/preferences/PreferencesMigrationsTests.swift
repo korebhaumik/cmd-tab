@@ -19,7 +19,7 @@ final class PreferencesMigrationsTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        suiteName = "com.lwouis.alt-tab-macos.tests.migrations"
+        suiteName = "com.korebhaumik.cmd-tab-macos.tests.migrations"
         defaults = TestDefaults.make(suiteName)
         PreferencesMigrations.defaults = defaults
     }

@@ -5,7 +5,7 @@ not a denial: retain the last known status and retry after 1, 2 and 4 seconds. S
 three retries, or immediately after a known grant, denial or skip. A new notification or
 user choice replaces the pending retry and starts a new budget. There is no idle polling.
 
-Once running, AltTab reflects an Accessibility denial immediately. Before restarting it
+Once running, CmdTab reflects an Accessibility denial immediately. Before restarting it
 requires a second denial at least one second later. A burst of notifications shares the
 first deadline. A grant cancels confirmation. An inconclusive reply uses the bounded
 timeout budget and cannot confirm a denial. Initial permission setup never waits for a

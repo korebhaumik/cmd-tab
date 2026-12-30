@@ -3,9 +3,9 @@
 One engine decides which window the user is looking at: `AttentionModel`, fed by `AttentionDriver`, driven by
 `AttentionEngine`. There is no second engine, no mode, and no runtime switch.
 
-The order is where the rule is enforced, but it binds every statement AltTab makes about where the user is:
+The order is where the rule is enforced, but it binds every statement CmdTab makes about where the user is:
 the drawn list, which tile is preselected, what a tile says. Reading it as "the stored order only" is what
-lets AltTab's own request back in through some other surface.
+lets CmdTab's own request back in through some other surface.
 
 ## The whole system, in one place
 
@@ -28,7 +28,7 @@ lets AltTab's own request back in through some other surface.
 - **`AttentionDriver`** translates the reducer's vocabulary into the model's, and allocates arrival
   sequences (`AttentionDriverSpecs.md`).
 - **`AttentionEngine`** is the impure shell: process generations, the per-process settle, the commit.
-- **`TrackingTelemetryRecorder`** only observes. Switching it off cannot change what AltTab does.
+- **`TrackingTelemetryRecorder`** only observes. Switching it off cannot change what CmdTab does.
 
 The model also exposes a read-only current user context for downstream UX: unknown, front application only,
 or exact represented window. Active-screen placement, initial selection, fullscreen shortcut protection and
@@ -41,12 +41,12 @@ one-window-per-app representation consume this statement. Unknown is never inter
 - An external activation can identify the app before Mission Control identifies the selected window.
   When the overview or Space membership calls the stored window into question, the order waits for a
   window named during that visit. Only that window moves ahead of the one just left (#6205).
-- **not AltTab's own switch.** Picking a tile asks the OS to focus a window; the order moves when the OS
+- **not CmdTab's own switch.** Picking a tile asks the OS to focus a window; the order moves when the OS
   reports that it did (the activation, then the app's answer or the read made after the focus operation).
   A focus that did not take would otherwise leave the order claiming a window the user never reached, and
   nothing corrects that: the app that kept focus emits nothing (#6055,
   `testAFocusThatDidNotTakeLeavesTheFrontAlone`). The activation it provokes is not a way back in either: it
-  names an app, and that app's cached answer is about the window being LEFT, so while AltTab is still
+  names an app, and that app's cached answer is about the window being LEFT, so while CmdTab is still
   awaiting the read it made after the operation, the activation moves nothing and the read is what moves it.
   An app that never answers that read therefore keeps the last confirmed front, which is the degradation
   boundary below rather than an exception to it.

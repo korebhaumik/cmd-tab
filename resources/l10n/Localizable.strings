@@ -29,9 +29,9 @@
 "A little time." = "A little time.";
 
 /* No comment provided by engineer. */
-"A new version of AltTab is available" = "A new version of AltTab is available";
+"A new version of CmdTab is available" = "A new version of CmdTab is available";
 
-/* Menubar option. %@ is AltTab */
+/* Menubar option. %@ is CmdTab */
 "About %@" = "About %@";
 
 /* No comment provided by engineer. */
@@ -96,51 +96,6 @@
 
 /* No comment provided by engineer. */
 "Alphabetical Order" = "Alphabetical Order";
-
-/* No comment provided by engineer. */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab.";
-
-/* No comment provided by engineer. */
-"AltTab couldn’t start." = "AltTab couldn’t start.";
-
-/* No comment provided by engineer. */
-"AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed";
-
-/* Permission guide; placeholder is the Done button */
-"AltTab doesn’t support app-specific access. Click %@" = "AltTab doesn’t support app-specific access. Click %@";
-
-/* Onboarding popover */
-"AltTab is ready" = "AltTab is ready";
-
-/* Menubar callout. %@ is one or more feature names, e.g. Thumbnails */
-"AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab is running without Screen Recording permissions. %@ won’t show.";
-
-/* Permission guide */
-"AltTab needs access to all apps to switch between their windows." = "AltTab needs access to all apps to switch between their windows.";
-
-/* No comment provided by engineer. */
-"AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:";
-
-/* No comment provided by engineer. */
-"AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:";
-
-/* No comment provided by engineer. */
-"AltTab Pro" = "AltTab Pro";
-
-/* No comment provided by engineer. */
-"AltTab Pro is still here" = "AltTab Pro is still here";
-
-/* Permissions window title */
-"AltTab requires some permissions" = "AltTab requires some permissions";
-
-/* Permissions window */
-"AltTab requires this permission to focus windows for you." = "AltTab requires this permission to focus windows for you.";
-
-/* Permissions window */
-"AltTab requires this permission to show you pictures of each window." = "AltTab requires this permission to show you pictures of each window.";
-
-/* No comment provided by engineer. */
-"AltTab will show if the window is currently minimized or fullscreen with a status icon." = "AltTab will show if the window is currently minimized or fullscreen with a status icon.";
 
 /* No comment provided by engineer. */
 "Always" = "Always";
@@ -244,7 +199,7 @@
 /* No comment provided by engineer. */
 "Choose which windows to switch between" = "Choose which windows to switch between";
 
-/* Permission guide: plus button, AltTab */
+/* Permission guide: plus button, CmdTab */
 "Click %1$@ below the app list, then choose %2$@" = "Click %1$@ below the app list, then choose %2$@";
 
 /* Permission review: macOS acknowledgment button, final authorization button */
@@ -258,6 +213,51 @@
 
 /* No comment provided by engineer. */
 "Close window" = "Close window";
+
+/* No comment provided by engineer. */
+"CmdTab couldn’t access the keyboard or mouse. You can try again or quit CmdTab." = "CmdTab couldn’t access the keyboard or mouse. You can try again or quit CmdTab.";
+
+/* No comment provided by engineer. */
+"CmdTab couldn’t start." = "CmdTab couldn’t start.";
+
+/* No comment provided by engineer. */
+"CmdTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "CmdTab crashed last time you used it. Sending a crash report will help get the issue fixed";
+
+/* Permission guide; placeholder is the Done button */
+"CmdTab doesn’t support app-specific access. Click %@" = "CmdTab doesn’t support app-specific access. Click %@";
+
+/* Onboarding popover */
+"CmdTab is ready" = "CmdTab is ready";
+
+/* Menubar callout. %@ is one or more feature names, e.g. Thumbnails */
+"CmdTab is running without Screen Recording permissions. %@ won’t show." = "CmdTab is running without Screen Recording permissions. %@ won’t show.";
+
+/* Permission guide */
+"CmdTab needs access to all apps to switch between their windows." = "CmdTab needs access to all apps to switch between their windows.";
+
+/* No comment provided by engineer. */
+"CmdTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "CmdTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:";
+
+/* No comment provided by engineer. */
+"CmdTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "CmdTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:";
+
+/* No comment provided by engineer. */
+"CmdTab Pro" = "CmdTab Pro";
+
+/* No comment provided by engineer. */
+"CmdTab Pro is still here" = "CmdTab Pro is still here";
+
+/* Permissions window title */
+"CmdTab requires some permissions" = "CmdTab requires some permissions";
+
+/* Permissions window */
+"CmdTab requires this permission to focus windows for you." = "CmdTab requires this permission to focus windows for you.";
+
+/* Permissions window */
+"CmdTab requires this permission to show you pictures of each window." = "CmdTab requires this permission to show you pictures of each window.";
+
+/* No comment provided by engineer. */
+"CmdTab will show if the window is currently minimized or fullscreen with a status icon." = "CmdTab will show if the window is currently minimized or fullscreen with a status icon.";
 
 /* No comment provided by engineer. */
 "Conflicting shortcut" = "Conflicting shortcut";
@@ -416,7 +416,7 @@
 "Gesture" = "Gesture";
 
 /* No comment provided by engineer. */
-"Get more from AltTab with Pro" = "Get more from AltTab with Pro";
+"Get more from CmdTab with Pro" = "Get more from CmdTab with Pro";
 
 /* Menubar option */
 "Get Pro" = "Get Pro";
@@ -447,7 +447,7 @@
 "Group tabs" = "Group tabs";
 
 /* No comment provided by engineer. */
-"Help improve AltTab" = "Help improve AltTab";
+"Help improve CmdTab" = "Help improve CmdTab";
 
 /* No comment provided by engineer. */
 "Hide" = "Hide";
@@ -528,7 +528,7 @@
 "License doesn't cover this version" = "License doesn't cover this version";
 
 /* No comment provided by engineer. */
-"License will remain valid and usable to activate AltTab on any machine" = "License will remain valid and usable to activate AltTab on any machine";
+"License will remain valid and usable to activate CmdTab on any machine" = "License will remain valid and usable to activate CmdTab on any machine";
 
 /* No comment provided by engineer. */
 "Light" = "Light";
@@ -543,7 +543,7 @@
 "Machine %@" = "Machine %@";
 
 /* No comment provided by engineer. */
-"macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. AltTab cannot use them.\n\nYour change would assign one of these to: %@." = "macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. AltTab cannot use them.\n\nYour change would assign one of these to: %@.";
+"macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. CmdTab cannot use them.\n\nYour change would assign one of these to: %@." = "macOS reserves ⌘⌥⎋, ⌘⌥⇧⎋, and ⌘⌥⇧⌃⎋ for Force Quit and they cannot be unbound. CmdTab cannot use them.\n\nYour change would assign one of these to: %@.";
 
 /* No comment provided by engineer. */
 "Manage activations, view receipts, etc" = "Manage activations, view receipts, etc";
@@ -645,7 +645,7 @@
 "Pick a machine to deactivate so you can activate here." = "Pick a machine to deactivate so you can activate here.";
 
 /* LetsMove replacement alert */
-"Please drag AltTab into the Applications folder manually." = "Please drag AltTab into the Applications folder manually.";
+"Please drag CmdTab into the Applications folder manually." = "Please drag CmdTab into the Applications folder manually.";
 
 /* No comment provided by engineer. */
 "Please fill in the form" = "Please fill in the form";
@@ -683,7 +683,7 @@
 /* No comment provided by engineer. */
 "Pro Lifetime license activated for %@" = "Pro Lifetime license activated for %@";
 
-/* %@ is AltTab */
+/* %@ is CmdTab */
 "Quit %@" = "Quit %@";
 
 /* No comment provided by engineer. */
@@ -744,7 +744,7 @@
 "Screen Recording" = "Screen Recording";
 
 /* No comment provided by engineer. */
-"Screen showing AltTab" = "Screen showing AltTab";
+"Screen showing CmdTab" = "Screen showing CmdTab";
 
 /* No comment provided by engineer. */
 "Search" = "Search";
@@ -761,10 +761,10 @@
 /* No comment provided by engineer. */
 "See your windows in a compact list" = "See your windows in a compact list";
 
-/* Permission guide: AltTab, Add button */
+/* Permission guide: CmdTab, Add button */
 "Select %1$@ then click %2$@" = "Select %1$@ then click %2$@";
 
-/* Permission guide: AltTab, minus button */
+/* Permission guide: CmdTab, minus button */
 "Select %1$@, then click %2$@ to remove its limited access" = "Select %1$@, then click %2$@ to remove its limited access";
 
 /* No comment provided by engineer. */
@@ -1059,7 +1059,7 @@
 "What happened, and what did you expect?" = "What happened, and what did you expect?";
 
 /* No comment provided by engineer. */
-"What would make AltTab more useful for you?" = "What would make AltTab more useful for you?";
+"What would make CmdTab more useful for you?" = "What would make CmdTab more useful for you?";
 
 /* No comment provided by engineer. */
 "When disabled, avoids the macOS purple screen-recording indicator, and avoids flickers when playing DRM video. Thumbnails will be less up-to-date." = "When disabled, avoids the macOS purple screen-recording indicator, and avoids flickers when playing DRM video. Thumbnails will be less up-to-date.";
@@ -1119,22 +1119,22 @@
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 
 /* No comment provided by engineer. */
-"You reached for AltTab Pro this week" = "You reached for AltTab Pro this week";
+"You reached for CmdTab Pro this week" = "You reached for CmdTab Pro this week";
 
 /* No comment provided by engineer. */
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting.";
 
 /* Usage count, then rounded number of 30-day months (2 to 12). Counts shortcut uses, not completed switches. */
-"You've used AltTab %@ times over the last %d months." = "You've used AltTab %1$@ times over the last %2$d months.";
+"You've used CmdTab %@ times over the last %d months." = "You've used CmdTab %1$@ times over the last %2$d months.";
 
 /* No comment provided by engineer. */
-"Your AltTab Pro trial has ended" = "Your AltTab Pro trial has ended";
+"Your CmdTab Pro trial has ended" = "Your CmdTab Pro trial has ended";
 
 /* No comment provided by engineer. */
 "Your feedback will be submitted as a public GitHub issue." = "Your feedback will be submitted as a public GitHub issue.";
 
 /* Permissions setup is not finished */
-"Your Pro trial starts when AltTab is ready" = "Your Pro trial starts when AltTab is ready";
+"Your Pro trial starts when CmdTab is ready" = "Your Pro trial starts when CmdTab is ready";
 
 /* No comment provided by engineer. */
-"Your settings reset every time AltTab restarts." = "Your settings reset every time AltTab restarts.";
+"Your settings reset every time CmdTab restarts." = "Your settings reset every time CmdTab restarts.";

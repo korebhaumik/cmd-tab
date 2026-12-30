@@ -5,7 +5,7 @@ import Cocoa
 ///
 /// **It observes and never decides.** Every entry point here is called after the decision it describes has
 /// already been made — by `AttentionEngine`, by `AxObserverRegistry`, by `WindowAttentionEvents` — so
-/// switching telemetry off cannot change what AltTab does. Release builds do: the only readers are the
+/// switching telemetry off cannot change what CmdTab does. Release builds do: the only readers are the
 /// debug-only `--qa-state` and `--qa-telemetry`, so every entry point compiles to an empty body there.
 enum TrackingTelemetryRecorder {
     #if DEBUG

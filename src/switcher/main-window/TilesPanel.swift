@@ -223,7 +223,7 @@ class TilesPanel: NSPanel, SwitcherAuxiliarySurface {
 
 extension TilesPanel: NSWindowDelegate {
     func windowDidResignKey(_ notification: Notification) {
-        // other windows can steal key focus from alt-tab; we make sure that if it's active, if keeps key focus
+        // other windows can steal key focus from CmdTab; we make sure that if it's active, if keeps key focus
         // dispatching to the main queue is necessary to introduce a delay in scheduling the makeKey; otherwise it is ignored
         DispatchQueue.main.async { [weak session = SwitcherSession.current] in
             if let current = SwitcherSession.current {
@@ -237,7 +237,7 @@ extension TilesPanel: NSWindowDelegate {
 
     func windowDidBecomeKey(_ notification: Notification) {
         // we toggle the mainMenu off when showing the main window
-        // this avoids command+q from quitting AltTab itself, or command+p from printing
+        // this avoids command+q from quitting CmdTab itself, or command+p from printing
         DispatchQueue.main.async { [weak session = SwitcherSession.current] in
             guard let session, SwitcherSession.current === session, self.isKeyWindow else { return }
             if session.pendingPreviewId != nil { WindowThumbnails.previewSelectedIfNeeded() }

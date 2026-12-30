@@ -27,7 +27,7 @@ class ProPromptWindow: NSWindow {
     convenience init(size: NSSize) {
         self.init(contentRect: NSRect(origin: .zero, size: size), styleMask: [.titled, .fullSizeContentView],
             backing: .buffered, defer: false)
-        title = NSLocalizedString("AltTab Pro", comment: "")
+        title = NSLocalizedString("CmdTab Pro", comment: "")
         titleVisibility = .hidden
         titlebarAppearsTransparent = true
         standardWindowButton(.closeButton)?.isHidden = true

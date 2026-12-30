@@ -32,7 +32,7 @@ The predicate, in order:
    make sense for real windows.
 6. For **real windows**: also exclude fullscreen / minimized (when set), windows not in a visible space
    (`.visible`) or in a visible space (`.nonVisible`), windows off the preferred screen
-   (`.showingAltTab`), and non-frontmost native **tabs** (unless tabs are shown as separate windows).
+   (`.showingCmdTab`), and non-frontmost native **tabs** (unless tabs are shown as separate windows).
 7. **Under the cursor** (`appsToShow == .underCursor`): only windows whose frame contains the cursor, passed
    as the lazy `isUnderCursor`. The frame must be
    drawn there, so a minimized window, a hidden app's window, a window on a non-visible Space, and a
@@ -106,7 +106,7 @@ Mirrors `WindowFilterResolverTests.swift` 1:1. Each test flips one knob from an 
   held window holding a Space is judged by it.
 
 ### H. Screens
-- **testOnlyPreferredScreenHidesOffScreenWindow** / **testOnlyPreferredScreenShowsOnScreenWindow** — `.showingAltTab` keeps only windows on the preferred screen.
+- **testOnlyPreferredScreenHidesOffScreenWindow** / **testOnlyPreferredScreenShowsOnScreenWindow** — `.showingCmdTab` keeps only windows on the preferred screen.
 - **testOnlyPreferredScreenShowsHeldTab** — a held tab is never dropped by the screen gate either (same
   fix, third gate: the Space-less tab has no Space to resolve a screen from).
 - **testOnlyPreferredScreenHidesHeldWindowOnAnotherScreensSpace** — a held window that already joined a
@@ -136,6 +136,6 @@ Mirrors `WindowFilterResolverTests.swift` 1:1. Each test flips one knob from an 
 
 ### M. Which app is under the cursor (`pidUnderCursor`)
 - **testPidUnderCursorPicksTheFrontmostWindowAtThePoint** — front-to-back order decides, per point.
-- **testPidUnderCursorSkipsWindowsAboveTheNormalLayer** — the menu bar, the Dock and AltTab's panels don't count.
+- **testPidUnderCursorSkipsWindowsAboveTheNormalLayer** — the menu bar, the Dock and CmdTab's panels don't count.
 - **testPidUnderCursorSkipsFullyTransparentWindows** — an invisible window isn't what the user points at.
 - **testPidUnderCursorIsNilOverTheDesktop** — no window at the point, no app.

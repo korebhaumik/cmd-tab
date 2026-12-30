@@ -95,7 +95,7 @@ class KeyboardEventsTestable {
     }
 }
 
-/// After dismissal starts, a key still addressed to AltTab belongs to neither its closed switcher nor
+/// After dismissal starts, a key still addressed to CmdTab belongs to neither its closed switcher nor
 /// the target app. Let macOS deliver later keys to whichever window it actually focuses.
 enum DismissalInput {
     private static var isDismissing = false
@@ -110,7 +110,7 @@ enum DismissalInput {
             cancel()
             return false
         }
-        // A nonactivating popover can be visible while AltTab is still discarding switcher input.
+        // A nonactivating popover can be visible while CmdTab is still discarding switcher input.
         if event.type == .keyDown && event.keyCode == kVK_Escape { ProPromptPopover.dismissOnEscape() }
         Logger.debug { "discarded key during switcher dismissal" }
         return true

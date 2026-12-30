@@ -138,7 +138,7 @@ class WindowAttentionEvents {
         AttentionEngine.activationClick(pid: pid, wid: wid)
     }
 
-    /// AltTab's own panels take no attention: the switcher appearing is not the user going somewhere.
+    /// CmdTab's own panels take no attention: the switcher appearing is not the user going somewhere.
     private static func isOurOwnPanel(_ pid: pid_t) -> Bool {
         pid == AXUIElement.currentProcessPid
     }

@@ -89,7 +89,7 @@ final class LateReminderPopover {
             popover?.close()
         }
         return ProPromptPopover.makeContainer(width: 320, [
-            .init(view: ProPromptPopover.makeTitle(NSLocalizedString("AltTab Pro is still here", comment: "")),
+            .init(view: ProPromptPopover.makeTitle(NSLocalizedString("CmdTab Pro is still here", comment: "")),
                 gapAbove: 0, width: .full),
             .init(view: ProPromptPopover.makeBody(Self.body(usage), width: 320), gapAbove: 10, width: .full),
             .init(view: buttons, gapAbove: 14, width: .hugTrailing),
@@ -100,7 +100,7 @@ final class LateReminderPopover {
     static func body(_ usage: LateReminderExperiment.Usage) -> String {
         let offer = NSLocalizedString("Search, extra shortcuts and App Icons are a one-time purchase away.", comment: "")
         guard let count = usage.count else { return offer }
-        let history = String(format: NSLocalizedString("You've used AltTab %@ times over the last %d months.",
+        let history = String(format: NSLocalizedString("You've used CmdTab %@ times over the last %d months.",
             comment: "Usage count, then rounded number of 30-day months (2 to 12). Counts shortcut uses, not completed switches."),
             UsageStatsTestable.formatCount(count), usage.months)
         return history + "\n\n" + offer

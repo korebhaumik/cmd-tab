@@ -9,7 +9,7 @@ python3 scripts/assets/test_compile_illustrations.py || exit $?
 # the test target: measured 34s vs 1.3s here, to buy 1.7s less runtime (8.8s vs 10.8s). Debug also
 # runs the `#if DEBUG` tests that Release drops.
 xcodebuild test \
-  -project alt-tab-macos.xcodeproj \
+  -project cmd-tab-macos.xcodeproj \
   -scheme Test \
   -configuration Debug \
   -derivedDataPath DerivedData

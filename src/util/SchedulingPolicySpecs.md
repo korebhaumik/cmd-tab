@@ -14,7 +14,7 @@ testable without real clocks or queues (same pattern as `SelectionResolver` / `A
   an AX call against an unresponsive app. Used by `AXCallScheduler`.
 - **`SurfaceAcquisitionPolicy`** — may the inventory sweep spend another brute-force acquisition on a
   WindowServer surface it has repeatedly failed to find an AX element for?
-- **`InactiveTabScanPolicy`** limits searches for tabs that the native tab bar names and AltTab has yet
+- **`InactiveTabScanPolicy`** limits searches for tabs that the native tab bar names and CmdTab has yet
   to track. Each requesting window has its own cursor and retry history. Windows of the same app
   share at most 250 ms of traversal every three seconds, including the first searches after launch.
   Only Finder reserves its first second for ordinary windows and notifications. Other apps can scan immediately.
@@ -168,7 +168,7 @@ cannot make a window undiscoverable.
 
 **A window that changes nothing is the case this budget cannot judge alone**, and the caller owns that half:
 it records no failure reached while the screen is locked, and drops a process's records once it starts
-answering accessibility again. Without those, a wake wrote off every window AltTab did not already hold an
+answering accessibility again. Without those, a wake wrote off every window CmdTab did not already hold an
 element for, and a quiescent background app never moved its window set to earn another attempt (#6031).
 
 - **testAFreshSurfaceIsAlwaysAttempted** — a surface with no failure on record is swept, as before.

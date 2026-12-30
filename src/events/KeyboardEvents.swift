@@ -98,7 +98,7 @@ class KeyboardEvents {
     private static let escapeEventHandler: CGEventTapCallBack = { _, type, cgEvent, _ in
         switch type {
         case .keyDown:
-            // Issue #5585. Esc only — absorb when AltTab is using it and a shortcut binds it. cghid is
+            // Issue #5585. Esc only — absorb when CmdTab is using it and a shortcut binds it. cghid is
             // the earliest tap point; absorbing here preempts macOS 26 Game Overlay's hook on `⌘⎋`.
             if cgEvent.getIntegerValueField(.keyboardEventKeycode) != Int64(kVK_Escape) ||
                 !anyShortcutUsesEscape || !SwitcherSession.isActive {

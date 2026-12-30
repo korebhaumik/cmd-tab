@@ -4,13 +4,13 @@
 
 ## Summary
 
-`LicenseManager` is the single source of truth for whether the user has AltTab **Pro**. It computes a `LicenseState` and notifies observers when it changes. The state drives every Pro gate in the app (search, lock-search, extra shortcuts, App Icons / Titles styles, Auto size, search-on-release) and the Pro-transition prompts.
+`LicenseManager` is the single source of truth for whether the user has CmdTab **Pro**. It computes a `LicenseState` and notifies observers when it changes. The state drives every Pro gate in the app (search, lock-search, extra shortcuts, App Icons / Titles styles, Auto size, search-on-release) and the Pro-transition prompts.
 
 Its collaborators are injected so the logic is testable without real I/O — the tests pass in mocks (`MockClock`, `MockKeychain`, `MockLicenseAPI`, all defined inline at the bottom of `LicenseManagerTests.swift`):
 
 - **`Clock`** — current time. Lets tests fast-forward the trial without sleeping.
 - **`Keychain`** — secure storage for the license key, instance id, and variant id. Tied to the app's code signature (see the License/Keychain invariant in `AGENTS.md`).
-- **`LicenseAPI`** — activate / validate / deactivate calls to AltTab's provider-independent licensing backend.
+- **`LicenseAPI`** — activate / validate / deactivate calls to CmdTab's provider-independent licensing backend.
 - **`UserDefaults`** — non-secret bookkeeping: `trialStartDate`, `lastValidation` (timestamp), `lastValidationResult` (Bool).
 
 ## State model
@@ -122,4 +122,4 @@ Mirrors `LicenseManagerTests.swift` 1:1. Each test uses an isolated `UserDefault
 
 - `RemoteLicenseClientTests` sends actual requests through an isolated URL session and checks the Lifetime response, team/personal seat-limit distinction, machine-name normalization, and trial attribution. The trial-start source is injected so tests do not initialize the production singleton or read its Keychain.
 - `testLifetimeActivationPersistsAcrossManagerReplacement` checks the stored entitlement remains Lifetime after manager initialization.
-- AltTab QA `LIVE-PRO-05` and `LIVE-PRO-06` exercise Lifetime unlock, prompt cancellation and relaunch using the real isolated Keychain. They do not make a purchase or contact the licensing server.
+- CmdTab QA `LIVE-PRO-05` and `LIVE-PRO-06` exercise Lifetime unlock, prompt cancellation and relaunch using the real isolated Keychain. They do not make a purchase or contact the licensing server.

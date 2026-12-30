@@ -112,7 +112,7 @@ final class QAMenu: NSPanel {
     private static func mockFreshInstall() {
         let alert = NSAlert()
         alert.alertStyle = .critical
-        alert.messageText = "Wipe AltTab's settings, trial, usage history and license?"
+        alert.messageText = "Wipe CmdTab's settings, trial, usage history and license?"
         alert.informativeText = "Removes everything stored for \(App.bundleIdentifier) on this Mac, including a real license key, which would then need activating again. Relaunch afterwards to start as a new install."
         alert.addButton(withTitle: "Wipe")
         alert.addButton(withTitle: "Cancel")

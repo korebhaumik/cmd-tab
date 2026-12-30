@@ -128,7 +128,7 @@ reactive topology read advances it, including the leading edge of a later Space 
 
 ### G. A window admitted on attention learns its Space when its discovery lands
 
-Exact attention (AltTab's own target or an app's focus notification) can admit a window from its
+Exact attention (CmdTab's own target or an app's focus notification) can admit a window from its
 WindowServer row before AX discovery describes it. That discovery then lands for a window that is already
 tracked, so it is not `newlyTracked`, and the membership it read was dropped. The window kept
 `.unavailable`, which the app-side close check reads as "outside the query's scope": a window the app had
@@ -142,7 +142,7 @@ window opened and closed within a few seconds kept its surface for more than 30s
 
 ### H. A window discovered with no frame asks the WindowServer for one
 
-An app can create a window at 0x0 and size it a millisecond later. The resize then reaches AltTab while
+An app can create a window at 0x0 and size it a millisecond later. The resize then reaches CmdTab while
 the window is still untracked, and nothing re-reads the frame afterwards: the window kept 0x0, and its
 capture never matched it (macOS 26, 2026-10-05).
 
@@ -152,11 +152,11 @@ capture never matched it (macOS 26, 2026-10-05).
 
 ## Merging standalone windows of different sizes
 
-During a Terminal merge, three standalone windows left the current Space together and retained their individual frames. When the visible window reports a new tab bar, AltTab can link those departures if the native tab count equals the number of departing windows plus the visible window. `testMergeUsesSimultaneousDeparturesOfUnequalStandaloneWindows` covers a tab bar reported before the departures and checks that a window that leaves later is left ungrouped.
+During a Terminal merge, three standalone windows left the current Space together and retained their individual frames. When the visible window reports a new tab bar, CmdTab can link those departures if the native tab count equals the number of departing windows plus the visible window. `testMergeUsesSimultaneousDeparturesOfUnequalStandaloneWindows` covers a tab bar reported before the departures and checks that a window that leaves later is left ungrouped.
 
 ## Switching tabs between two visible Finder windows
 
-A Finder tab can retain another window’s frame while inactive. When a tab takes the place of a window on a Space and the other window still shows a different tab bar, AltTab keeps both windows available through the handover. This holds whichever Space notification arrives first. `testSwitchToIncorrectlyGroupedFinderTabKeepsTheOtherWindowVisible` exercises both orders.
+A Finder tab can retain another window’s frame while inactive. When a tab takes the place of a window on a Space and the other window still shows a different tab bar, CmdTab keeps both windows available through the handover. This holds whichever Space notification arrives first. `testSwitchToIncorrectlyGroupedFinderTabKeepsTheOtherWindowVisible` exercises both orders.
 
 If Finder reports the incoming tab’s bar before its window is ordered in, the two halves of the switch still identify which tab took focus. The other Finder window keeps its place as the return target while the switcher is open. `testEarlyTabBarReadKeepsThePreviousWindowSecondDuringTheSwitch` reproduces this ordering.
 

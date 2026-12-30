@@ -257,13 +257,13 @@ order nothing pins, so both arrival orders are tested — the same thing `Handov
 
 ### D. The z-order seed (`zOrderRead`, the very first summon)
 
-The blocking CGS stacking query AltTab fires while it has no focus history, applied through the MRU model
+The blocking CGS stacking query CmdTab fires while it has no focus history, applied through the MRU model
 instead of over it. It is re-made as startup discovery lands (`Windows.reseedZOrderDuringStartup`) so the
 order settles before the user looks; the first summon still fires one last call, which should now find
 nothing to change. Anything it decides after a render, the user watches happen — which is why what it moved
 has to be reported accurately.
 
-- **testZOrderSeedsWindowsWithNoFocusHistory** — with no focus history at all, stacking IS the order: AltTab
+- **testZOrderSeedsWindowsWithNoFocusHistory** — with no focus history at all, stacking IS the order: CmdTab
   launched into a desktop it did not watch being built, and top-most first is the best guess it has.
 - **testZOrderNeverDemotesAWindowThatWasActuallyFocused** — a window the OS told us was focused keeps its
   place, because the seed is written into the `focusedAt` TIEBREAK rather than over it. Teeth-verified:

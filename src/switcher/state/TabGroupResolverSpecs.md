@@ -3,7 +3,7 @@
 ## Summary
 
 `TabGroupResolver` holds the pure decisions behind macOS **OS-tab** detection — deciding which windows are
-inactive tabs of one tabbed window, given the facts AltTab can read. macOS exposes no public API that maps
+inactive tabs of one tabbed window, given the facts CmdTab can read. macOS exposes no public API that maps
 an inactive tab to its window: `_AXUIElementGetWindow` on an AXTabButton returns the *parent* window's WID,
 not the tab's own, so tabs must be matched to windows **by title**. Inactive tabs also appear in no CGS
 list, so the WindowServer-driven
@@ -297,7 +297,7 @@ Written RED before the change, so "it worked" had a definition that predated it:
   focused member and is elected visible. X (Space-less, same app, same frame, same title) folded in as B's
   tab: a real tab of A hidden under B's tile. `belongsToTheWindowThatReplacedIt` refuses a candidate whose
   successor is present in the cluster and is not the visible.
-- **testSpacelessTabIsNotFiledUnderASameFrameWindowOnAnotherSpace** — #6146. AltTab launched over two tabbed
+- **testSpacelessTabIsNotFiledUnderASameFrameWindowOnAnotherSpace** — #6146. CmdTab launched over two tabbed
   windows sharing one frame, one per Space. Their background tabs are all Space-less at that frame, so
   geometry cannot say whose an unlinked one is and leaves it to the AX read of its own window's tab bar.
 - **testDragOutIsDecidedByTheMissingLeaveNotTheFrame** — a tab torn out and dropped back over its parent
@@ -349,7 +349,7 @@ and silence is not a verdict.
 
 A window moving out of fullscreen can join its ordinary Space before it leaves its fullscreen
 Space. While it belongs to both, another window of the same size cannot claim it as a tab,
-even if AltTab is holding it visible. T-24 verifies that both windows remain individually selectable.
+even if CmdTab is holding it visible. T-24 verifies that both windows remain individually selectable.
 
 - **testConfirmedVisiblePlusSpacelessIsAGroup** — same app + size, visible holds a Space and carries the
   group's `tabbedSiblingWids` (AX-confirmed), one sibling Space-less → grouped. The tab-switch re-link.

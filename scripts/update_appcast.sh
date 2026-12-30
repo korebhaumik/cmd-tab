@@ -16,7 +16,7 @@ echo "
       <sparkle:minimumSystemVersion>$minimumSystemVersion</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://alt-tab.app/changelog-bare</sparkle:releaseNotesLink>
       <enclosure
-        url=\"https://github.com/lwouis/alt-tab-macos/releases/download/v$version/$zipName\"
+        url=\"https://github.com/korebhaumik/cmd-tab/releases/download/v$version/$zipName\"
         sparkle:version=\"$version\"
         sparkle:shortVersionString=\"$version\"
         $edSignatureAndLength

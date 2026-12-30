@@ -1,6 +1,6 @@
 import Cocoa
 
-/// The WindowServer event tap: AltTab's source of truth for window lifecycle, geometry and Space
+/// The WindowServer event tap: CmdTab's source of truth for window lifecycle, geometry and Space
 /// membership. Those physical facts come from SkyLight's notify-proc stream — immune to a busy or AX-lying
 /// app (e.g. Electron throwing away its AX tree). See `SkyLight.framework.swift` for the underlying calls and
 /// `windowserver/` for the pure decision layer (routing, decode, acquisition). Per-process AX observers own
@@ -364,7 +364,7 @@ class WindowServerEvents {
         }
     }
 
-    /// **AltTab's own switch is heard from the OS, never assumed.** Once the focus operation has run, ask the
+    /// **CmdTab's own switch is heard from the OS, never assumed.** Once the focus operation has run, ask the
     /// app where key focus actually landed. A switch inside the app that is already frontmost produces no
     /// activation, so for an app whose AX focus notifications never arrive this read is the only thing that
     /// says the user moved (`testTwoAltTabsIntoTheSameAppBothMoveTheOrder`). A focus that did not take reads

@@ -6,7 +6,7 @@ set -eu
 certificateFile="$1"
 certificatePassword="$2"
 
-keychain="alt-tab-macos.keychain"
+keychain="cmd-tab-macos.keychain"
 keychainPassword="password"
 
 # create a keychain

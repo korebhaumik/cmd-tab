@@ -4,7 +4,7 @@ The filled rabbit is the first choice in Settings and the default when no icon c
 Saved selections use the same icon identifiers regardless of their position in Settings.
 The open menu shows text-only commands on every supported macOS version, including About, Quit and Get Pro.
 
-AltTab's hidden-icon preference means no status item exists. A hidden launch must not create
+CmdTab's hidden-icon preference means no status item exists. A hidden launch must not create
 one, even temporarily. Hiding an existing icon invalidates its visibility observation, detaches
 the badge layer, calls `NSStatusBar.removeStatusItem`, and clears the owned reference. Merely
 setting `isVisible = false` retains the status-item window; this was reported to block Apple-menu clicks on macOS 15.8.1

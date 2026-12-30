@@ -308,7 +308,7 @@ final class ProPromptFlowTests: XCTestCase {
         XCTAssertTrue(checkouts.isEmpty)
     }
 
-    func testOutsideClicksDismissGateInAltTabAndOtherApps() throws {
+    func testOutsideClicksDismissGateInCmdTabAndOtherApps() throws {
         for isGlobal in [false, true] {
             for type: NSEvent.EventType in [.leftMouseDown, .rightMouseDown, .otherMouseDown] {
                 XCTAssertFalse(manager.attemptHardGatedFeature(.searchInSwitcher))

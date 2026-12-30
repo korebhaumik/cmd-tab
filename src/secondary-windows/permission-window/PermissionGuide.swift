@@ -88,7 +88,7 @@ final class PermissionGuide {
     }
 
     // The permission window can close before Settings orders its Quit & Reopen alert.
-    // Leave the guide attached through that transition without delaying AltTab startup.
+    // Leave the guide attached through that transition without delaying CmdTab startup.
     static func keepRecordingGuideAfterGrant() -> Bool {
         guard let guide = active, guide.step == .screenRecording, ScreenRecordingPermission.status == .granted else { return false }
         if guide.grantTimeout == nil && guide.grantAlert == nil {
@@ -372,13 +372,13 @@ final class PermissionGuide {
         case .recording:
             return .init(text: NSLocalizedString("Click %@", comment: "Permission guide; placeholder illustrates the Settings control"), location: .recordingRow, controls: [.toggle])
         case .picker:
-            return .init(text: NSLocalizedString("Select %1$@ then click %2$@", comment: "Permission guide: AltTab, Add button"), location: .trailingButton, controls: [.appEntry, .add])
+            return .init(text: NSLocalizedString("Select %1$@ then click %2$@", comment: "Permission guide: CmdTab, Add button"), location: .trailingButton, controls: [.appEntry, .add])
         case .existingEntry:
-            return .init(text: NSLocalizedString("Select %1$@, then click %2$@ to remove its limited access", comment: "Permission guide: AltTab, minus button"), location: .existingEntry, controls: [.appEntry, .minus])
+            return .init(text: NSLocalizedString("Select %1$@, then click %2$@ to remove its limited access", comment: "Permission guide: CmdTab, minus button"), location: .existingEntry, controls: [.appEntry, .minus])
         case .list:
-            return .init(text: NSLocalizedString("Click %1$@ below the app list, then choose %2$@", comment: "Permission guide: plus button, AltTab"), location: .add, controls: [.plus, .appEntry])
+            return .init(text: NSLocalizedString("Click %1$@ below the app list, then choose %2$@", comment: "Permission guide: plus button, CmdTab"), location: .add, controls: [.plus, .appEntry])
         case .limited:
-            return .init(text: NSLocalizedString("AltTab doesn’t support app-specific access. Click %@", comment: "Permission guide; placeholder is the Done button"), location: .trailingButton, controls: [.done])
+            return .init(text: NSLocalizedString("CmdTab doesn’t support app-specific access. Click %@", comment: "Permission guide; placeholder is the Done button"), location: .trailingButton, controls: [.done])
         case .review:
             return .init(text: NSLocalizedString("Click %1$@ in each section, then click %2$@", comment: "Permission review: macOS acknowledgment button, final authorization button"), location: .footer(Self.allowButton), controls: [.ok, .allow])
         case .scope:

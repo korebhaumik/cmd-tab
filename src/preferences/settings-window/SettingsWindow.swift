@@ -473,7 +473,7 @@ class SettingsWindow: NSWindow {
         NotificationCenter.default.addObserver(self, selector: #selector(contentViewBoundsDidChange), name: NSView.boundsDidChangeNotification, object: rightScrollView.contentView)
     }
 
-    /// The app icon and name atop the sidebar, so the window reads as AltTab's at a glance.
+    /// The app icon and name atop the sidebar, so the window reads as CmdTab's at a glance.
     private func setupLogo(_ parent: NSView) -> NSView {
         let icon = NSImageView(image: NSImage(cgImage: App.appIcon, size: Self.logoIconSize))
         icon.translatesAutoresizingMaskIntoConstraints = false
@@ -571,7 +571,7 @@ class SettingsWindow: NSWindow {
     }
 
     private static func makeQuitButton() -> NSButton {
-        let button = NSButton(title: String(format: NSLocalizedString("Quit %@", comment: "%@ is AltTab"), App.name), target: nil, action: #selector(NSApplication.terminate(_:)))
+        let button = NSButton(title: String(format: NSLocalizedString("Quit %@", comment: "%@ is CmdTab"), App.name), target: nil, action: #selector(NSApplication.terminate(_:)))
         button.bezelStyle = .rounded
         return button
     }

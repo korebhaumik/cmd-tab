@@ -7,9 +7,9 @@ MEANS.
 The translation is the architecture. The reducer's vocabulary is shaped by where an event came from; the
 model's by what it says about the user. Four groups:
 
-- **a plain activation names an app and nothing else** — `frontProcessChanged` carries whether AltTab
+- **a plain activation names an app and nothing else** — `frontProcessChanged` carries whether CmdTab
   already expects a verification read. Returning to a multi-window app can require fresh evidence.
-- **a namer names a window of one app** — the app answers about itself. AltTab's own switch
+- **a namer names a window of one app** — the app answers about itself. CmdTab's own switch
   is not a namer: it is heard through the activation and the app's answers, like any other switch
 - **an app failing to answer names nothing, and says so** — the bounded read coming back empty is
   `focusedWindowUnknown`, which is a value rather than a silence
@@ -51,7 +51,7 @@ model's by what it says about the user. Four groups:
 - **testKnownApplicationsCanAlternateWithoutWindowReads** — an ordinary return to an app with
   one known window can reuse its last answer. A change of Space, overview or tab representative
   can still require verification.
-- **testReturningAppReportingItsOldWindowBeforeTheRequestedOneDoesNotMoveBoth** — while AltTab
+- **testReturningAppReportingItsOldWindowBeforeTheRequestedOneDoesNotMoveBoth** — while CmdTab
   awaits a particular window, a notification naming its sibling gets the programmatic quiet interval.
   The selected window can still confirm immediately (QA A-09).
 - **testADifferentWindowCanStillWinWhenTheRequestedSwitchFails** — the only answer wins once
@@ -83,10 +83,10 @@ model's by what it says about the user. Four groups:
 - **testVerifiedRaiseOnlyChangesDisplayOrderUntilTheAppAnswers** — a verified raise can temporarily
   reorder the switcher while AX is silent. Redirection replaces that order with confirmed focus.
 - **testRaiseRequiresActivationMatchingWindowAndSameVisit** — ignore stale physical observations.
-- **testAFocusThatDidNotTakeLeavesTheFrontAlone** — #6055. AltTab's switch moves nothing by itself: when the
+- **testAFocusThatDidNotTakeLeavesTheFrontAlone** — #6055. CmdTab's switch moves nothing by itself: when the
   focus did not take, the read of the target app afterwards is a fact about that app, and the front stays
   where the OS left it.
-- **testAnActivationWeAreStillWaitingOnDoesNotFrontTheCachedWindow** — the activation AltTab's own switch
+- **testAnActivationWeAreStillWaitingOnDoesNotFrontTheCachedWindow** — the activation CmdTab's own switch
   provokes arrives before the app has answered. Its cached answer is the window being left, so it neither
   fronts it nor spends a read; the answer that follows is what moves the front.
 - **testAnAnswerMapsThroughTheTabRepresentative** — an app answering with a background tab moves the tile that
@@ -96,7 +96,7 @@ model's by what it says about the user. Four groups:
 
 ### C. Process generations and ordering
 
-- **testUnseenPidIsRegisteredBeforeItsEvent** — an app already running when AltTab started is activated
+- **testUnseenPidIsRegisteredBeforeItsEvent** — an app already running when CmdTab started is activated
   normally (it asks for a read) rather than as a stale generation.
 - **testRelaunchedPidDoesNotInheritTheDeadProcessesFact** — a relaunched pid starts with no fact, so its first
   activation asks for a read instead of landing on the dead process's window.
@@ -120,7 +120,7 @@ model's by what it says about the user. Four groups:
 
 ## Seeding the front process
 
-The model learns which app is in front from activations. An app that was already frontmost when AltTab
+The model learns which app is in front from activations. An app that was already frontmost when CmdTab
 started produced none, so every answer it gave was about a process the model did not think was in front, and
 Cmd+` inside it moved nothing. `syncFrontmost` reads the front app from the model of the world before
 translating an answer, which is a correction rather than a claim about the user.

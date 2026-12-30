@@ -283,7 +283,7 @@ enum ModifierReleaseLog {
     }
 
     /// Drops this key-down if Carbon never claimed it. Its position is not kept as a boundary either: as far
-    /// as AltTab's sessions go, that press never happened.
+    /// as CmdTab's sessions go, that press never happened.
     @discardableResult
     static func forgetUnreported(_ keySequence: UInt64) -> Bool {
         lock.lock()

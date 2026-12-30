@@ -1,14 +1,14 @@
 import AppKit
 
-/// Launch-time guard that warns when macOS isn't persisting AltTab's preferences to disk (issue #5790).
+/// Launch-time guard that warns when macOS isn't persisting CmdTab's preferences to disk (issue #5790).
 ///
-/// It gathers, off the main thread, the filesystem state of every `UserDefaults` suite AltTab writes, asks
+/// It gathers, off the main thread, the filesystem state of every `UserDefaults` suite CmdTab writes, asks
 /// the pure `PreferencesPersistenceProbe` for a verdict, and — only on unambiguous evidence — shows a dialog
 /// on the main thread explaining the cause and the fix. It re-checks on every launch, so the dialog keeps
 /// appearing until the user resolves the underlying problem; there is no "don't show again" (a suppression
 /// flag couldn't persist anyway, since persistence is exactly what's broken).
 enum PreferencesPersistenceCheck {
-    /// Every suite AltTab persists to. `UserDefaults.standard` is keyed by the bundle id; the others are
+    /// Every suite CmdTab persists to. `UserDefaults.standard` is keyed by the bundle id; the others are
     /// explicit suites (license/Pro-transition state, usage stats). System suites we only read (e.g.
     /// `com.apple.Finder`) are out of scope.
     static func suiteNames() -> [String] {
@@ -49,7 +49,7 @@ enum PreferencesPersistenceCheck {
         let (message, paths) = dialogContent(symlinkedPaths: symlinkedPaths, unwritablePaths: unwritablePaths)
         let alert = NSAlert()
         alert.alertStyle = .critical
-        alert.messageText = NSLocalizedString("Your settings reset every time AltTab restarts.", comment: "")
+        alert.messageText = NSLocalizedString("Your settings reset every time CmdTab restarts.", comment: "")
         alert.informativeText = message
         // The path goes in a non-wrapping accessory label so it stays on one line; NSAlert widens to fit it.
         alert.accessoryView = pathLabel(paths)
@@ -71,9 +71,9 @@ enum PreferencesPersistenceCheck {
     /// replaces it is then under the user's control anyway.
     private static func dialogContent(symlinkedPaths: [String], unwritablePaths: [String]) -> (message: String, paths: [String]) {
         if !symlinkedPaths.isEmpty {
-            return (NSLocalizedString("AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:", comment: ""), symlinkedPaths)
+            return (NSLocalizedString("CmdTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:", comment: ""), symlinkedPaths)
         }
-        return (NSLocalizedString("AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:", comment: ""), unwritablePaths)
+        return (NSLocalizedString("CmdTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:", comment: ""), unwritablePaths)
     }
 
     /// A selectable, non-wrapping label (one line per path) used as the alert's accessory, so a long path

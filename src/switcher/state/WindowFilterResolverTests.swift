@@ -319,7 +319,7 @@ final class WindowFilterResolverTests: XCTestCase {
         XCTAssertEqual(WindowFilterResolver.pidUnderCursor(CGPoint(x: 300, y: 300), windows), 200)
     }
 
-    /// The menu bar, the Dock and AltTab's own panels sit above the normal window layer.
+    /// The menu bar, the Dock and CmdTab's own panels sit above the normal window layer.
     func testPidUnderCursorSkipsWindowsAboveTheNormalLayer() {
         let windows = [onScreen(1, CGRect(x: 0, y: 0, width: 400, height: 400), layer: 20),
                        onScreen(200, CGRect(x: 0, y: 0, width: 400, height: 400))]
