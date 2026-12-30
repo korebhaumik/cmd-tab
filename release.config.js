@@ -21,8 +21,6 @@ module.exports = {
             'assets': [
                 'changelog.md',
                 'appcast.xml',
-                'README.md',
-                'docs/readme/main.svg',
                 'docs/contributors.md',
             ],
         }],
