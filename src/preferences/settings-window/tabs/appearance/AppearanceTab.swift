@@ -466,7 +466,7 @@ class AppearanceTab: NSObject {
         // notify our overlay subviews. Hook the badge's own key-state observer to trigger our
         // resync (which calls `needsDisplay` on the icon/label so their `colorProvider`-driven
         // `viewWillDraw` picks up the new state).
-        autoOverlay.badge.onWindowKeyChanged = { [weak sizeControl] in
+        autoOverlay?.badge.onWindowKeyChanged = { [weak sizeControl] in
             guard let sizeControl else { return }
             refreshAutoSegmentAppearance(sizeControl)
         }
@@ -547,7 +547,7 @@ class AppearanceTab: NSObject {
         shortcutStyleControlRef = control
         let shortcutStyleOverlay = addProBadgeToShortcutStyleSegment(control, proIndex: proIndex)
         shortcutStyleSegmentOverlayRef = shortcutStyleOverlay
-        shortcutStyleOverlay.badge.onWindowKeyChanged = { [weak control] in
+        shortcutStyleOverlay?.badge.onWindowKeyChanged = { [weak control] in
             guard let control else { return }
             refreshShortcutStyleSegmentAppearance(control)
         }
@@ -576,7 +576,8 @@ class AppearanceTab: NSObject {
         refreshTrailingSegmentBadge(segmentedControl, proIndex: ShortcutStylePreference.allCases.firstIndex(of: .searchOnRelease)!, overlay: overlay)
     }
 
-    static func addProBadgeToShortcutStyleSegment(_ segmentedControl: NSSegmentedControl, proIndex: Int) -> ProBadgeView.SegmentOverlay {
+    static func addProBadgeToShortcutStyleSegment(_ segmentedControl: NSSegmentedControl, proIndex: Int) -> ProBadgeView.SegmentOverlay? {
+        guard Endpoints.sellsPro else { return nil }
         return ProBadgeView.attach(to: segmentedControl,
             segmentIndex: proIndex,
             label: ShortcutStylePreference.searchOnRelease.localizedString,
@@ -651,7 +652,8 @@ class AppearanceTab: NSObject {
         }
     }
 
-    static func addProBadgeToAutoSegment(_ segmentedControl: NSSegmentedControl) -> ProBadgeView.SegmentOverlay {
+    static func addProBadgeToAutoSegment(_ segmentedControl: NSSegmentedControl) -> ProBadgeView.SegmentOverlay? {
+        guard Endpoints.sellsPro else { return nil }
         return ProBadgeView.attach(to: segmentedControl,
             segmentIndex: AppearanceSizePreference.allCases.count - 1,
             label: AppearanceSizePreference.auto.localizedString,
@@ -659,6 +661,7 @@ class AppearanceTab: NSObject {
     }
 
     static func addProBadgesToStyleButtons(_ stackView: NSStackView) {
+        guard Endpoints.sellsPro else { return }
         for (index, view) in stackView.arrangedSubviews.enumerated() {
             guard index > 0, let buttonView = view as? ImageTextButtonView else { continue }
             let badge = ProBadgeView()

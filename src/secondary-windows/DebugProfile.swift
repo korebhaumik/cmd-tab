@@ -18,7 +18,7 @@ class DebugProfile {
             // identity
             ("App", "\(App.name) v\(App.version)"),
             ("macOS", ProcessInfo.processInfo.operatingSystemVersionString),
-            ("License", LicenseManager.shared.state.debugProfileLabel),
+            ("License", Endpoints.sellsPro ? LicenseManager.shared.state.debugProfileLabel : "Not sold"),
             // app
             ("App preferences", appPreferences()),
             ("Applications", String(Applications.list.count)),

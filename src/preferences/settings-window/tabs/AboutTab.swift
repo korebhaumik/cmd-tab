@@ -11,7 +11,7 @@ class AboutTab {
             BoldLabel(App.name),
             NSTextField(labelWithString: NSLocalizedString("Version", comment: "") + " " + App.version),
             NSTextField(labelWithString: App.licence),
-            HyperlinkLabel(NSLocalizedString("Website", comment: ""), Endpoints.website),
+        ] + (Endpoints.sellsPro ? [HyperlinkLabel(NSLocalizedString("Website", comment: ""), Endpoints.website)] : []) + [
             HyperlinkLabel(NSLocalizedString("Source code", comment: ""), App.repository),
         ], .vertical)
         appText.spacing = GridView.interPadding / 2
@@ -21,14 +21,14 @@ class AboutTab {
         appIcon.translatesAutoresizingMaskIntoConstraints = false
         appInfo.spacing = GridView.interPadding
         appInfo.alignment = .centerY
-        let supportProject = makeSupportProjectButton()
-        let rows = [[appInfo], [supportProject]]
+        let rows: [[NSView]] = [[appInfo]] + (Endpoints.sellsPro ? [[makeSupportProjectButton()]] : [])
         let grid = GridView(rows, 0)
         if centerHero {
             grid.cell(atColumnIndex: 0, rowIndex: 0).xPlacement = .center
         }
-        let supportProjectCell = grid.cell(atColumnIndex: 0, rowIndex: showFeedbackButton ? 2 : 1)
-        supportProjectCell.xPlacement = .center
+        if Endpoints.sellsPro {
+            grid.cell(atColumnIndex: 0, rowIndex: showFeedbackButton ? 2 : 1).xPlacement = .center
+        }
         if fitToContent {
             grid.fit()
         }

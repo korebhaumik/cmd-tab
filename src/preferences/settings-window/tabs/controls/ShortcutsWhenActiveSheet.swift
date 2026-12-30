@@ -21,8 +21,7 @@ class ShortcutsWhenActiveSheet: SheetWindow {
         labelFocus, labelPrevious, labelCancel,
         labelSearch,
         labelClose, labelMinDemin, labelFullscreen, labelQuit, labelHideShow,
-        ProBadgeView.proLabel,
-    ]
+    ] + (Endpoints.sellsPro ? [ProBadgeView.proLabel] : [])
 
     override func makeContentView() -> NSView {
         let focusWindowShortcut = TableGroupView.Row(leftTitle: Self.labelFocus,
@@ -47,7 +46,7 @@ class ShortcutsWhenActiveSheet: SheetWindow {
         _ = table.addRow(cancelShortcut)
         let searchRow = table.addRow(leftText: Self.labelSearch,
             rightViews: [LabelAndControl.makeLabelWithRecorder(Self.labelSearch, "searchShortcut", Preferences.searchShortcut, labelPosition: .right)[0]])
-        addProBadgeToLeftLabel(searchRow)
+        if Endpoints.sellsPro { addProBadgeToLeftLabel(searchRow) }
         _ = table.addRow(closeWindowShortcut)
         _ = table.addRow(minDeminWindowShortcut)
         _ = table.addRow(toggleFullscreenWindowShortcut)
