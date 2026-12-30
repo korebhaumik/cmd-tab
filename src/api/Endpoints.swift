@@ -4,7 +4,10 @@ enum Endpoints {
     static let domain = Bundle.main.object(forInfoDictionaryKey: "Domain") as! String
     static let apiDomain = Bundle.main.object(forInfoDictionaryKey: "ApiDomain") as! String
     static let website = "https://\(domain)"
-    static let appcastUrl = "\(website)/appcast.xml"
+    /// `nil` turns updates off: the updater is never created, and its menu item and settings are hidden.
+    /// `website` belongs to the original project, whose feed could replace this fork with the original app.
+    /// Before setting a feed of our own, replace `SUPublicEDKey` in Info.plist, which is also theirs.
+    static let appcastUrl: String? = nil
     static let supportUrl = "\(website)/support"
     static let accountUrl = "\(website)/my-account"
     static let licenseApiBaseUrl = "https://\(apiDomain)/v1/license"
