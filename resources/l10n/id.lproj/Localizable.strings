@@ -89,7 +89,6 @@
 "Could not move to Applications folder" = "Tidak dapat memindahkan ke folder Aplikasi";
 "Couldn't deactivate that machine" = "Tidak dapat menonaktifkan mesin tersebut";
 "Couldn't save your license to the macOS Keychain. Please share the details below with the developer." = "Tidak dapat menyimpan lisensi Anda ke Rantai Kunci macOS. Bagikan detail di bawah ini kepada pengembang.";
-"Couldn't submit feedback" = "Tidak dapat mengirim masukan";
 "Crash reports policy" = "Kebijakan laporan kerusakan";
 "Create GitHub issue" = "Buat isu GitHub";
 "Cursor follows focus" = "Kursor mengikuti fokus";
@@ -257,7 +256,6 @@
 "Send" = "Kirim";
 "Send a crash report?" = "Kirim laporan kerusakan?";
 "Send feedback" = "Kirim masukan";
-"Sending…" = "Mengirim…";
 "Settings imported" = "Pengaturan diimpor";
 "Settings…" = "Pengaturan…";
 "Shopping" = "Belanja";
@@ -301,7 +299,6 @@
 "That's it" = "Selesai";
 "The application needs to restart to apply the imported settings." = "Aplikasi perlu dimulai ulang untuk menerapkan pengaturan yang diimpor.";
 "The application needs to restart to apply the language change." = "Aplikasi perlu dimulai ulang untuk menerapkan perubahan bahasa.";
-"The server didn't accept the submission. Check your internet connection and try again — your draft is preserved." = "Server tidak menerima kiriman. Periksa koneksi internet Anda dan coba lagi — draf Anda tetap tersimpan.";
 "Theme" = "Tema";
 "This license is already activated elsewhere" = "Lisensi ini sudah diaktifkan di tempat lain";
 "This license is already activated on the maximum number of machines. Deactivate one to continue." = "Lisensi ini sudah diaktifkan pada jumlah mesin maksimum. Nonaktifkan salah satu untuk melanjutkan.";

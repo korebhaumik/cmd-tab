@@ -89,7 +89,6 @@
 "Could not move to Applications folder" = "Impossible de déplacer vers le dossier Applications";
 "Couldn't deactivate that machine" = "Impossible de désactiver cette machine";
 "Couldn't save your license to the macOS Keychain. Please share the details below with the developer." = "Impossible d'enregistrer votre licence dans le Trousseau macOS. Veuillez transmettre les détails ci-dessous au développeur.";
-"Couldn't submit feedback" = "Impossible d'envoyer le commentaire";
 "Crash reports policy" = "Politique des rapports de plantage";
 "Create GitHub issue" = "Créer un ticket GitHub";
 "Cursor follows focus" = "Le curseur suit la sélection";
@@ -257,7 +256,6 @@
 "Send" = "Envoyer";
 "Send a crash report?" = "Envoyer un rapport de plantage ?";
 "Send feedback" = "Envoyer un commentaire";
-"Sending…" = "Envoi…";
 "Settings imported" = "Réglages importés";
 "Settings…" = "Réglages…";
 "Shopping" = "Courses";
@@ -301,7 +299,6 @@
 "That's it" = "Et voilà";
 "The application needs to restart to apply the imported settings." = "L'application doit redémarrer pour appliquer les réglages importés.";
 "The application needs to restart to apply the language change." = "L'application doit redémarrer pour appliquer le changement de langue.";
-"The server didn't accept the submission. Check your internet connection and try again — your draft is preserved." = "Le serveur n'a pas accepté l'envoi. Vérifiez votre connexion Internet et réessayez — votre brouillon est conservé.";
 "Theme" = "Thème";
 "This license is already activated elsewhere" = "Cette licence est déjà activée ailleurs";
 "This license is already activated on the maximum number of machines. Deactivate one to continue." = "Cette licence est déjà activée sur le nombre maximum de machines. Désactivez-en une pour continuer.";

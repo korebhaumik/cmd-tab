@@ -89,7 +89,6 @@
 "Could not move to Applications folder" = "Kan niet naar map Programma's verplaatsen";
 "Couldn't deactivate that machine" = "Kon dat apparaat niet deactiveren";
 "Couldn't save your license to the macOS Keychain. Please share the details below with the developer." = "Kon je licentie niet opslaan in de macOS Sleutelhanger. Deel de gegevens hieronder met de ontwikkelaar.";
-"Couldn't submit feedback" = "Kon feedback niet versturen";
 "Crash reports policy" = "Beleid voor crashrapporten";
 "Create GitHub issue" = "GitHub-issue aanmaken";
 "Cursor follows focus" = "Cursor volgt focus";
@@ -257,7 +256,6 @@
 "Send" = "Verstuur";
 "Send a crash report?" = "Crashrapport versturen?";
 "Send feedback" = "Feedback versturen";
-"Sending…" = "Versturen…";
 "Settings imported" = "Instellingen geïmporteerd";
 "Settings…" = "Instellingen…";
 "Shopping" = "Boodschappen";
@@ -301,7 +299,6 @@
 "That's it" = "Dat was het";
 "The application needs to restart to apply the imported settings." = "De app moet opnieuw worden gestart om de geïmporteerde instellingen toe te passen.";
 "The application needs to restart to apply the language change." = "De app moet opnieuw worden gestart om de taalwijziging toe te passen.";
-"The server didn't accept the submission. Check your internet connection and try again — your draft is preserved." = "De server heeft de inzending niet geaccepteerd. Controleer je internetverbinding en probeer opnieuw — je concept blijft bewaard.";
 "Theme" = "Thema";
 "This license is already activated elsewhere" = "Deze licentie is al elders geactiveerd";
 "This license is already activated on the maximum number of machines. Deactivate one to continue." = "Deze licentie is al geactiveerd op het maximale aantal apparaten. Deactiveer er een om door te gaan.";

@@ -89,7 +89,6 @@
 "Could not move to Applications folder" = "無法移至「應用程式」檔案夾";
 "Couldn't deactivate that machine" = "無法停用該部機器";
 "Couldn't save your license to the macOS Keychain. Please share the details below with the developer." = "無法將您的授權儲存至 macOS 鑰匙圈。請將以下詳細資料分享給開發者。";
-"Couldn't submit feedback" = "無法提交意見";
 "Crash reports policy" = "當機報告政策";
 "Create GitHub issue" = "建立 GitHub issue";
 "Cursor follows focus" = "游標跟隨焦點";
@@ -257,7 +256,6 @@
 "Send" = "傳送";
 "Send a crash report?" = "傳送當機報告?";
 "Send feedback" = "傳送意見";
-"Sending…" = "傳送中…";
 "Settings imported" = "已輸入設定";
 "Settings…" = "設定…";
 "Shopping" = "購物";
@@ -301,7 +299,6 @@
 "That's it" = "就是這樣";
 "The application needs to restart to apply the imported settings." = "應用程式需要重新啟動才能套用輸入的設定。";
 "The application needs to restart to apply the language change." = "應用程式需要重新啟動才能套用語言變更。";
-"The server didn't accept the submission. Check your internet connection and try again — your draft is preserved." = "伺服器未接受提交。請檢查網絡連線後再試 — 您的草稿已保留。";
 "Theme" = "主題";
 "This license is already activated elsewhere" = "此授權已在其他地方啟用";
 "This license is already activated on the maximum number of machines. Deactivate one to continue." = "此授權已在最大數目的機器上啟用。請停用一部以繼續。";

@@ -15,8 +15,7 @@ class DebugProfile {
     /// crash-report `attachments` delegate hops to main at its call site.
     static func make() -> String {
         let tuples: [(String, String)] = [
-            // identity — kept first so the backend can extract these lines if it wants to
-            // surface them outside the collapsible <details> section.
+            // identity
             ("App", "\(App.name) v\(App.version)"),
             ("macOS", ProcessInfo.processInfo.operatingSystemVersionString),
             ("License", LicenseManager.shared.state.debugProfileLabel),
